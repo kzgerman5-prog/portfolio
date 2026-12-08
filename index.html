@@ -232,6 +232,15 @@ footer{padding-bottom:max(40px,env(safe-area-inset-bottom,0px))}
 .hx.no3d .hx-detail{position:static;display:grid;gap:20px;width:auto;max-width:1240px;margin:0 auto;background:none;border:0;backdrop-filter:none;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));animation:none}
 .hx.no3d .xproj{display:flex!important;border:1px solid var(--line2);border-radius:14px;padding:26px;background:var(--panel)}
 
+
+.xproj h4{font-size:11px;color:var(--dim);margin:6px 0 -4px}
+.feats{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px;color:var(--mute)}
+.feats li{position:relative;padding-left:18px;line-height:1.5}
+.feats li::before{content:"→";position:absolute;left:0;color:var(--dim);font-family:var(--mono);font-size:12px;top:2px}
+.feats b{color:var(--ink);font-weight:500}
+.xproj .log{grid-template-columns:86px minmax(0,1fr);font-size:14px}
+.xproj .sub{font-size:17px}
+
 /* video-matched HUD + atmosphere */
 .hx-pin{background:radial-gradient(55% 45% at 6% 100%,rgba(170,170,190,.2),transparent 70%),radial-gradient(35% 30% at 62% 0%,rgba(255,255,255,.07),transparent 70%),#050508}
 .hx-pill2{display:flex;align-items:center;gap:6px;min-height:46px;padding:0 6px;border:1px solid var(--line2);border-radius:999px;background:rgba(5,5,8,.5);backdrop-filter:blur(8px)}
@@ -387,50 +396,89 @@ footer{padding-bottom:max(40px,env(safe-area-inset-bottom,0px))}
       <article class="xproj" data-i="0" hidden>
           <div class="pc-head mono"><span>Sheet A-01</span><span class="pill">In development</span></div>
           <h3>Mirin</h3>
-          <p class="sub">A free self-improvement app for looks, body, academics and skills, with an AI coach built on the Gemini API.</p>
+          <p class="sub">Daily quests for your looks, body, studies and skills. One free app for the whole self-improvement loop, with an AI coach built on the Gemini API.</p>
           <dl class="log">
-            <dt>Goal</dt><dd>One app for the whole self-improvement loop, open to anyone, anywhere.</dd>
-            <dt>Decision</dt><dd>Free to use. Donations keep it running so it stays accessible.</dd>
-            <dt>Next</dt><dd>Friends test it for a week, then a detailed fitness section.</dd>
+            <dt>Goal</dt><dd>Replace five separate apps (habits, gym, study, journal, sleep) with one that rewards you with XP for showing up.</dd>
+            <dt>Decision</dt><dd>Free for everyone. Donations keep it running. Your XP, workouts, journal and photos stay on your own phone.</dd>
+            <dt>Ships as</dt><dd>A web app on Render, plus an Android APK packaged from the same site, so one update reaches both.</dd>
           </dl>
-          <div class="chips"><span>Mobile</span><span>Gemini API</span><span>AI coach</span></div>
+          <h4 class="mono">Inside the app</h4>
+          <ul class="feats">
+            <li><b>Today:</b> habits, the five daily salah (optional), and your Google Calendar events in one list</li>
+            <li><b>Train:</b> answers about your goal, kit, days and injuries build an 8-week program, with weekly check-ins, records, sets per muscle and body weight</li>
+            <li><b>Study:</b> exam planner by subject, flashcard decks, and cards made from your own notes</li>
+            <li><b>Skills and goals:</b> step-by-step paths, and an AI you can ask about any goal</li>
+            <li><b>Mind and body:</b> focus timer, breathing, sleep, journal, and first-vs-latest progress photos</li>
+            <li><b>Accountability:</b> XP and a 12-week history, a leaderboard, a partner, and help to quit a habit when an urge hits</li>
+          </ul>
+          <h4 class="mono">Built with</h4>
+          <div class="chips"><span>Node.js</span><span>JavaScript PWA</span><span>Gemini API</span><span>Google Calendar</span><span>Web Push</span><span>Render</span><span>Android (PWABuilder)</span></div>
           <div class="acts"><a class="btn mag plat-web" data-link="mirinWeb" href="#" target="_blank" rel="noopener">Visit website <span aria-hidden="true">↗</span></a><a class="btn mag plat-apk" data-link="mirinApk" href="#" target="_blank" rel="noopener">Download APK <span aria-hidden="true">↓</span></a></div>
           <p class="acts-note">Website: laptop and iOS · APK: Android</p>
       </article>
       <article class="xproj" data-i="1" hidden>
           <div class="pc-head mono"><span>Sheet A-02</span><span class="pill">Prototype</span></div>
           <h3>Sea Scroll</h3>
-          <p class="sub">A slow-travel letter app. Letters take time to cross the sea before they arrive. Web, Android and iOS.</p>
+          <p class="sub">Slow letters that travel by pigeon over land and by sea scroll over water. A letter takes up to 7 days to arrive, and you can watch it cross the map.</p>
           <dl class="log">
-            <dt>Goal</dt><dd>A calm social space built on letters instead of feeds.</dd>
-            <dt>Decision</dt><dd>A clearly labelled AI "Postmaster" sends letters until enough members join.</dd>
-            <dt>Rule</dt><dd>Free services only. A university project, not a business.</dd>
+            <dt>Rules</dt><dd>Anyone in a place the letter passes can keep it (it stops) or take a copy (it goes on). A reply must travel within a third of the time its writer took to receive the letter.</dd>
+            <dt>Routing</dt><dd>578 cities and ports on a 0.5° land/sea grid. A* search keeps sea legs on the water, with Suez, Panama and the Bosphorus carved in. Pigeons fly great circles to the coast, then hand over to scrolls.</dd>
+            <dt>Honest</dt><dd>The backend passes 109 rule checks locally but hasn't run against a live project yet. A university project, built only on free services.</dd>
           </dl>
-          <div class="chips"><span>Supabase</span><span>Gemini API</span><span>Web · Android · iOS</span></div>
+          <h4 class="mono">What works</h4>
+          <ul class="feats">
+            <li><b>Four pages:</b> Sky (map and letters), Write, Inbox and Sent, each with its own address</li>
+            <li><b>Full prototype:</b> write, send, claim, reply, chat, reports, and a sent list, all on your device</li>
+            <li><b>Live wind overlay</b> from Open-Meteo across the map</li>
+            <li><b>Google sign-in</b> and a Supabase backend with rate limits and moderation rules</li>
+            <li><b>Sea Scroll Postmaster:</b> a clearly labelled AI sender that plans real routes and writes letters with Gemini, until enough people join</li>
+            <li><b>Installable</b> to a home screen as a PWA</li>
+          </ul>
+          <h4 class="mono">Built with</h4>
+          <div class="chips"><span>React</span><span>TypeScript</span><span>Vite</span><span>MapLibre</span><span>Supabase / Postgres</span><span>Gemini API</span><span>PWA</span></div>
           <div class="acts"><a class="btn mag plat-web" data-link="seaWeb" href="#" target="_blank" rel="noopener">Visit website <span aria-hidden="true">↗</span></a><a class="btn mag plat-apk" data-link="seaApk" href="#" target="_blank" rel="noopener">Download APK <span aria-hidden="true">↓</span></a></div>
           <p class="acts-note">Website: laptop and iOS · APK: Android</p>
       </article>
       <article class="xproj" data-i="2" hidden>
-          <div class="pc-head mono"><span>Sheet A-03</span><span class="pill ok">Domain live</span></div>
+          <div class="pc-head mono"><span>Sheet A-03</span><span class="pill ok">Live</span></div>
           <h3>Becoming the Best</h3>
-          <p class="sub">A self-improvement blog on four pillars: Mind, Body, Looks and Money. Dark mode by default.</p>
+          <p class="sub">"Nothing about you is fixed." A self-improvement site on willful self-reconstruction, made for South Asians first and open to everyone.</p>
           <dl class="log">
-            <dt>Goal</dt><dd>Willful self-reconstruction, written down chapter by chapter.</dd>
-            <dt>Decision</dt><dd>Merged two overlapping pillars into one Mind pillar, then added Money as the fourth.</dd>
-            <dt>Host</dt><dd>Vercel, on the domain becomingthebest.cv.</dd>
+            <dt>Structure</dt><dd>Four pillars, each split into beginner and advanced sections, with a switch to hide the advanced ones.</dd>
+            <dt>Decision</dt><dd>Merged two overlapping pillars into one Mind pillar with Brain and Behaviour chapters, then added Money as the fourth.</dd>
+            <dt>Ships as</dt><dd>A static site on Vercel at becomingthebest.cv, dark mode by default, with the same design in light mode.</dd>
           </dl>
-          <div class="chips"><span>Vercel</span><span>Blog</span><span>Dark + light</span></div>
-          <a class="btn mag" style="align-self:flex-start" href="https://becomingthebest.cv" target="_blank" rel="noopener">Visit the site <span aria-hidden="true">↗</span></a>
+          <h4 class="mono">The four pillars</h4>
+          <ul class="feats">
+            <li><b>Mind:</b> Brain (learning, memory, focus) and Behaviour (discipline, speaking, presence), 26 sections</li>
+            <li><b>Body:</b> sleep, training, desi protein, calories, body-fat tools and supplements, 14 sections</li>
+            <li><b>Looks:</b> skin, hair, beard, face structure, posture and style for brown features, 14 sections</li>
+            <li><b>Money:</b> three starting tracks, budgeting, investing basics and building a business, 12 sections</li>
+            <li><b>Plus:</b> a searchable protocol library, a "Your first week" quick start, a manifesto and a blog</li>
+          </ul>
+          <h4 class="mono">Built with</h4>
+          <div class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Vercel</span></div>
+          <div class="acts"><a class="btn mag solid" href="https://becomingthebest.cv" target="_blank" rel="noopener">Visit becomingthebest.cv <span aria-hidden="true">↗</span></a></div>
       </article>
       <article class="xproj" data-i="3" hidden>
           <div class="pc-head mono"><span>Sheet A-04</span><span class="pill ok">No account needed</span></div>
           <h3>Syncparty</h3>
-          <p class="sub">Stream a video and watch it together with friends while you are on a call or texting. No account and no sign-up. You just share a link.</p>
+          <p class="sub">Stream a video and watch it together with friends while you call or text. No account and no sign-up. You just share a link.</p>
           <dl class="log">
-            <dt>Goal</dt><dd>Watch videos together, in sync, without anyone setting anything up.</dd>
-            <dt>Rule</dt><dd>No account for anyone. The link is all you need.</dd>
+            <dt>Goal</dt><dd>Watch parties without making everyone install an app or create an account.</dd>
+            <dt>How</dt><dd>The host creates a room and shares a code or invite link. Guests type a display name and join. Only play, pause and seek signals are shared, and each person streams the video in their own player.</dd>
+            <dt>Calls</dt><dd>Optional voice and video calls for up to 70 people, hosted by Freifunk München. They're off until you join, and the page says plainly that they aren't end-to-end encrypted.</dd>
           </dl>
-          <div class="chips"><span>Web</span><span>Video sync</span><span>No sign-up</span></div>
+          <h4 class="mono">Features</h4>
+          <ul class="feats">
+            <li><b>Sources:</b> YouTube links or a direct MP4</li>
+            <li><b>Host controls</b> playback, and can change the video at any time</li>
+            <li><b>Force re-sync</b> for anyone who drifts, and retry when a connection drops</li>
+            <li><b>Party chat</b> and a live count of who's in the room</li>
+            <li><b>Full screen,</b> copy invite link, and leave</li>
+          </ul>
+          <h4 class="mono">Built with</h4>
+          <div class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>YouTube embed</span><span>GitHub Pages</span></div>
           <div class="acts"><a class="btn mag solid" data-link="sync" href="#" target="_blank" rel="noopener">Open Syncparty <span aria-hidden="true">↗</span></a></div>
       </article>
     </div>
@@ -881,7 +929,7 @@ footer{padding-bottom:max(40px,env(safe-area-inset-bottom,0px))}
       [1,-1].forEach(function(sg,k){x.strokeStyle=k?'rgba(255,255,255,.5)':'#fff';x.lineWidth=4;x.beginPath();for(var px=TW*.3;px<=TW;px+=6){var py=cy+Math.sin(px/48)*60*sg;px>TW*.3?x.lineTo(px,py):x.moveTo(px,py)}x.stroke()})}
   ];
   function cardData(a,i){return{n:('0'+(i+1)).slice(-2),title:a.querySelector('h3').textContent.trim(),sub:(a.querySelector('.sub')||{}).textContent||'',
-    chips:[].map.call(a.querySelectorAll('.chips span'),function(c){return c.textContent}).join('  ·  '),status:((a.querySelector('.pill')||{}).textContent||'').trim()}}
+    chips:[].slice.call(a.querySelectorAll('.chips span'),0,3).map(function(c){return c.textContent}).join('  ·  '),status:((a.querySelector('.pill')||{}).textContent||'').trim()}}
   function drawCard(c,d,i){
     var x=c.getContext('2d');x.clearRect(0,0,TW,TH);
     var g=x.createLinearGradient(0,0,TW,TH);g.addColorStop(0,'#1f2024');g.addColorStop(1,'#060608');x.fillStyle=g;x.fillRect(0,0,TW,TH);
