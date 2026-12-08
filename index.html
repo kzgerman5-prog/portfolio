@@ -786,19 +786,39 @@ footer{padding-bottom:max(40px,env(safe-area-inset-bottom,0px))}
 
   var scene=new THREE.Scene();scene.fog=new THREE.Fog(0x050508,8,22);
   var cam=new THREE.PerspectiveCamera(40,1,.1,80);
-  scene.add(new THREE.AmbientLight(0xffffff,.35));
-  var cyan=new THREE.PointLight(0x5ee7ff,2.4,22);cyan.position.set(-3.5,2.5,3);scene.add(cyan);
-  var amber=new THREE.PointLight(0xffb454,2.2,22);amber.position.set(3.5,-1.5,2.5);scene.add(amber);
-  var key=new THREE.DirectionalLight(0xffffff,.5);key.position.set(0,6,8);scene.add(key);
+  scene.add(new THREE.AmbientLight(0xffffff,.32));
+  var cyan=new THREE.PointLight(0x5ee7ff,.45,22);cyan.position.set(-3.5,2.5,3);scene.add(cyan);
+  var amber=new THREE.PointLight(0xffb454,.4,22);amber.position.set(3.5,-1.5,2.5);scene.add(amber);
+  var key=new THREE.DirectionalLight(0xffffff,.7);key.position.set(0,6,8);scene.add(key);var side=new THREE.DirectionalLight(0xffffff,.35);side.position.set(-6,1,2);scene.add(side);
 
-  /* ---- the spine: frosted glass column + glowing cord + vertebra rings ---- */
+  /* ---- the spine: a white-grey vertebral column with discs and a cord (instanced for speed) ---- */
   var helix=new THREE.Group();scene.add(helix);
-  var spineMat=new THREE.MeshPhysicalMaterial({color:0xffffff,metalness:0,roughness:.22,transmission:1,thickness:1.4,transparent:true,clearcoat:1,clearcoatRoughness:.15,ior:1.4});
-  var spine=new THREE.Mesh(new THREE.CylinderGeometry(.55,.55,60,64,1,true),spineMat);spine.renderOrder=0;scene.add(spine);
-  var cord=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,60,8),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.55}));scene.add(cord);
-  var rings=new THREE.Group();
-  for(var r=0;r<36;r++){var tr=new THREE.Mesh(new THREE.TorusGeometry(.6,.012,6,48),new THREE.MeshBasicMaterial({color:r%2?0x5ee7ff:0xffb454,transparent:true,opacity:.28}));tr.rotation.x=Math.PI/2;tr.position.y=-14+r*.8;rings.add(tr)}
-  rings.children.forEach(function(o){o.renderOrder=1});cord.renderOrder=1;helix.add(rings);
+  var bone=new THREE.MeshStandardMaterial({color:0xc9c7c2,roughness:.7,metalness:.02});
+  var boneDk=new THREE.MeshStandardMaterial({color:0xa3a19c,roughness:.75});
+  var discM=new THREE.MeshStandardMaterial({color:0x6f6d69,roughness:.9});
+  var cordM=new THREE.MeshStandardMaterial({color:0xb8b6b1,roughness:.5,emissive:0x111111});
+  var VN=72,GAP=.5,Y0=-(VN-1)*GAP/2;
+  function inst(geo,mat,n){var m=new THREE.InstancedMesh(geo,mat,n);m.renderOrder=0;helix.add(m);return m}
+  var gBody=new THREE.CylinderGeometry(.4,.44,.3,28);gBody.scale(1,1,.82);
+  var gDisc=new THREE.CylinderGeometry(.38,.38,.12,28);gDisc.scale(1,1,.8);
+  var gArch=new THREE.TorusGeometry(.2,.065,8,18,Math.PI);
+  var gSpin=new THREE.ConeGeometry(.08,.62,10);
+  var gTrans=new THREE.ConeGeometry(.07,.55,8);
+  var mBody=inst(gBody,bone,VN),mDisc=inst(gDisc,discM,VN),mArch=inst(gArch,bone,VN),mSpin=inst(gSpin,boneDk,VN),mTL=inst(gTrans,boneDk,VN),mTR=inst(gTrans,boneDk,VN);
+  var O=new THREE.Object3D();
+  function put(m,i,x,y,z,rx,ry,rz,s){O.position.set(x,y,z);O.rotation.set(rx,ry,rz);O.scale.setScalar(s||1);O.updateMatrix();m.setMatrixAt(i,O.matrix)}
+  for(var v=0;v<VN;v++){
+    var y=Y0+v*GAP,tw=Math.sin(v*.9)*.04,sc=.94+.08*Math.sin(v*1.7);
+    put(mBody,v,0,y,0,0,tw,0,sc);
+    put(mDisc,v,0,y+GAP/2,0,0,tw,0,sc);
+    put(mArch,v,0,y,-.34,Math.PI/2,0,Math.PI,sc);                 /* arch around the cord, behind the body */
+    put(mSpin,v,0,y-.12,-.78,-Math.PI/2-.55,0,0,sc);              /* spinous process: back and down */
+    put(mTL,v,.42,y,-.36,0,0,Math.PI/2+.15,sc);                   /* transverse processes: out to the sides */
+    put(mTR,v,-.42,y,-.36,0,0,-Math.PI/2-.15,sc);
+  }
+  [mBody,mDisc,mArch,mSpin,mTL,mTR].forEach(function(m){m.instanceMatrix.needsUpdate=true});
+  var cord=new THREE.Mesh(new THREE.CylinderGeometry(.1,.1,VN*GAP+2,16),cordM);cord.position.z=-.34;cord.renderOrder=0;helix.add(cord);
+  var rings={position:{y:0}};
 
   /* ---- drifting particles ---- */
   var PC=900,pg=new THREE.BufferGeometry(),pp=new Float32Array(PC*3);
