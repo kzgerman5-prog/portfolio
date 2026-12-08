@@ -896,7 +896,7 @@ footer{padding-bottom:max(40px,env(safe-area-inset-bottom,0px))}
     var narrow=cam.aspect<1,baseZ=narrow?Math.min(16,8.6/cam.aspect*.78):8.6;
     var tz=baseZ*(1+allK*.95),tx=(openIdx>=0&&!narrow?1.7:0),ty=(openIdx>=0&&narrow?-1.2:0);
     camX+=(tx-camX)*Math.min(1,dt*4);camY+=(ty-camY)*Math.min(1,dt*4);camZ+=(tz-camZ)*Math.min(1,dt*4);
-    cam.position.set(camX,camY-.1,camZ);cam.lookAt(camX,camY-.55,0);
+    cam.position.set(camX,camY+.1,camZ);cam.lookAt(camX,camY-.3,0);
     var flow=Math.min(1,vel*.9);
     cards.forEach(function(m,i){var u=m.material.uniforms;u.uTime.value=reduce?0:t;
       var hvT=(hov===i?1:0);m.userData.hv+=(hvT-m.userData.hv)*Math.min(1,dt*6);u.uHover.value=reduce?0:m.userData.hv;
