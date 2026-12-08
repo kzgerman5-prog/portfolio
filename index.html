@@ -158,6 +158,35 @@ section{padding-block:96px 24px}
 footer{padding-bottom:max(40px,env(safe-area-inset-bottom,0px))}
 
 
+
+/* tab slides */
+.stack{flex-direction:row;gap:10px;height:clamp(620px,80vh,740px);padding-bottom:0}
+.pcard{position:relative;top:auto;display:flex;flex:0 0 84px;min-width:0;transform:none;box-shadow:none;transition:flex-grow .75s cubic-bezier(.7,0,.2,1),flex-basis .75s cubic-bezier(.7,0,.2,1),background .3s}
+.pcard.on{flex:1 1 0%}
+.pcard:not(.on):hover{background:var(--panel2)}
+.ptab{flex:0 0 84px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:16px;padding:22px 0;border:0;border-right:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font:inherit}
+.ptab .mono,.ptab b{writing-mode:vertical-rl;transform:rotate(180deg)}
+.ptab .mono{color:var(--dim)}
+.ptab b{font-family:var(--display);font-weight:700;font-size:28px;letter-spacing:-.02em;white-space:nowrap;margin-bottom:auto;margin-top:18px}
+.ptab i{font-style:normal;font-family:var(--mono);font-size:24px;line-height:1;transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.pcard.on .ptab{cursor:default}
+.pcard.on .ptab i{transform:rotate(45deg)}
+.pbody{flex:0 0 auto;width:calc(min(1208px,100vw - 32px) - 392px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);opacity:1;transition:opacity .45s .35s}
+.pcard:not(.on) .pbody{visibility:hidden;opacity:0;transition:none}
+.pcard h3{font-size:clamp(40px,4.4vw,64px)}
+@media (max-width:1100px) and (min-width:821px){.pbody{grid-template-columns:minmax(0,1fr)}.pbody .pc-r{display:none}}
+@media (max-width:820px){
+  .stack{flex-direction:column;height:auto}
+  .pcard{flex:none;flex-direction:column}
+  .pcard.on{flex:none}
+  .ptab{flex:none;flex-direction:row;width:100%;min-height:64px;padding:16px 20px;border-right:0}
+  .ptab .mono,.ptab b{writing-mode:horizontal-tb;transform:none}
+  .ptab b{font-size:24px;margin:0 auto 0 14px}
+  .pcard.on .ptab{border-bottom:1px solid var(--line)}
+  .pbody{width:auto;grid-template-columns:minmax(0,1fr);display:none}
+  .pcard.on .pbody{display:grid}
+}
+
 /* exploded chip */
 #xv{position:relative;height:360vh;padding-block:0}
 .xv-pin{position:sticky;top:calc(env(safe-area-inset-top,0px) + 64px);height:calc(100svh - 64px - env(safe-area-inset-top,0px));display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px;align-items:center}
@@ -277,7 +306,9 @@ footer{padding-bottom:max(40px,env(safe-area-inset-bottom,0px))}
     <div class="sh rv"><h2>Built at VIT</h2><span class="mono">4 projects · first semester</span></div>
     <div class="stack">
 
-      <article class="pcard" style="--i:0">
+      <article class="pcard on" style="--i:0">
+        <button class="ptab" type="button" aria-expanded="true" aria-controls="pb0"><span class="mono">A-01</span><b>Mirin</b><i aria-hidden="true">+</i></button>
+        <div class="pbody" id="pb0">
         <div class="pc-l">
           <div class="pc-head mono"><span>Sheet A-01</span><span class="pill">In development</span></div>
           <h3>Mirin</h3>
@@ -306,9 +337,12 @@ footer{padding-bottom:max(40px,env(safe-area-inset-bottom,0px))}
           </svg>
           <span class="fig mono">Fig. 1 · four rings</span>
         </div>
+        </div>
       </article>
 
       <article class="pcard" style="--i:1">
+        <button class="ptab" type="button" aria-expanded="false" aria-controls="pb1"><span class="mono">A-02</span><b>Sea Scroll</b><i aria-hidden="true">+</i></button>
+        <div class="pbody" id="pb1">
         <div class="pc-l">
           <div class="pc-head mono"><span>Sheet A-02</span><span class="pill">Prototype</span></div>
           <h3>Sea Scroll</h3>
@@ -333,9 +367,12 @@ footer{padding-bottom:max(40px,env(safe-area-inset-bottom,0px))}
           </svg>
           <span class="fig mono">Fig. 2 · letter route</span>
         </div>
+        </div>
       </article>
 
       <article class="pcard" style="--i:2">
+        <button class="ptab" type="button" aria-expanded="false" aria-controls="pb2"><span class="mono">A-03</span><b>Becoming the Best</b><i aria-hidden="true">+</i></button>
+        <div class="pbody" id="pb2">
         <div class="pc-l">
           <div class="pc-head mono"><span>Sheet A-03</span><span class="pill ok">Domain live</span></div>
           <h3>Becoming the Best</h3>
@@ -360,9 +397,12 @@ footer{padding-bottom:max(40px,env(safe-area-inset-bottom,0px))}
           </svg>
           <span class="fig mono">Fig. 3 · four pillars</span>
         </div>
+        </div>
       </article>
 
       <article class="pcard" style="--i:3">
+        <button class="ptab" type="button" aria-expanded="false" aria-controls="pb3"><span class="mono">A-04</span><b>Syncparty</b><i aria-hidden="true">+</i></button>
+        <div class="pbody" id="pb3">
         <div class="pc-l">
           <div class="pc-head mono"><span>Sheet A-04</span><span class="pill ok">No account needed</span></div>
           <h3>Syncparty</h3>
@@ -385,6 +425,7 @@ footer{padding-bottom:max(40px,env(safe-area-inset-bottom,0px))}
             <text x="120" y="52">YOU</text><text x="252" y="52">FRIENDS</text><text x="168" y="304">IN SYNC</text>
           </svg>
           <span class="fig mono">Fig. 4 · overlap</span>
+        </div>
         </div>
       </article>
 
@@ -508,8 +549,7 @@ footer{padding-bottom:max(40px,env(safe-area-inset-bottom,0px))}
   var cards=all('.pcard'),prog=$('#prog'),rail=$('#rail'),pathEl=$('#pathEl'),steps=all('.step');
   function onScroll(){
     var max=D.documentElement.scrollHeight-innerHeight;prog.style.transform='scaleX('+(max>0?Math.min(1,scrollY/max):0)+')';
-    if(innerWidth>820&&!reduce){cards.forEach(function(c,i){var nx=cards[i+1];if(!nx)return;var gap=nx.getBoundingClientRect().top-c.getBoundingClientRect().top,p=Math.min(1,Math.max(0,1-gap/c.offsetHeight));c.style.transform='scale('+(1-p*.045)+')';c.style.filter='brightness('+(1-p*.4)+')'})}
-    var pr=pathEl.getBoundingClientRect(),f=Math.min(1,Math.max(0,(innerHeight*.62-pr.top)/pr.height));
+        var pr=pathEl.getBoundingClientRect(),f=Math.min(1,Math.max(0,(innerHeight*.62-pr.top)/pr.height));
     rail.style.transform='scaleY('+f+')';
     steps.forEach(function(s,i){s.classList.toggle('on',f>=i/(steps.length-1)-.02&&f>0)});
   }
@@ -713,6 +753,21 @@ footer{padding-bottom:max(40px,env(safe-area-inset-bottom,0px))}
   addEventListener('scroll',target,{passive:true});
   addEventListener('resize',function(){size();target();if(!vis){apply(pC);R.render(scene,cam)}});
   size();apply(pC);R.render(scene,cam);
+})();
+</script>
+
+<script>
+/* Tab slides: one project open at a time; hover (desktop), click or arrow keys switch. */
+(function(){
+  var cards=[].slice.call(document.querySelectorAll('.stack .pcard')),t;
+  function open(i){cards.forEach(function(c,k){c.classList.toggle('on',k===i);c.querySelector('.ptab').setAttribute('aria-expanded',k===i?'true':'false')})}
+  cards.forEach(function(c,i){
+    var b=c.querySelector('.ptab');
+    b.addEventListener('click',function(){open(i)});
+    b.addEventListener('keydown',function(e){var d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(!d)return;e.preventDefault();var n=(i+d+cards.length)%cards.length;open(n);cards[n].querySelector('.ptab').focus()});
+    c.addEventListener('pointerenter',function(e){if(e.pointerType!=='mouse'||innerWidth<=820||c.classList.contains('on'))return;clearTimeout(t);t=setTimeout(function(){open(i)},160)});
+    c.addEventListener('pointerleave',function(){clearTimeout(t)});
+  });
 })();
 </script>
 
