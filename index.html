@@ -917,26 +917,26 @@ html.pp-on,html.pp-on body{overflow:hidden}
   function res(r){var a=c.width/c.height;if(a<1)a=1/a;var mn=Math.round(r),mx=Math.round(r*a);return c.width>c.height?[mx,mn]:[mn,mx]}
   var vel,dye,pr,div,curl,running=false,lastAct=0;
   function build(){
-    var s=Math.min(devicePixelRatio||1,1.5)*.7;c.width=Math.max(2,Math.round(innerWidth*s));c.height=Math.max(2,Math.round(innerHeight*s));
-    var a=res(128),b=res(640);vel=dbl(a[0],a[1]);dye=dbl(b[0],b[1]);pr=dbl(a[0],a[1]);div=mk(a[0],a[1]);curl=mk(a[0],a[1]);
+    var s=Math.min(devicePixelRatio||1,1.5)*.55;c.width=Math.max(2,Math.round(innerWidth*s));c.height=Math.max(2,Math.round(innerHeight*s));
+    var a=res(112),b=res(448);vel=dbl(a[0],a[1]);dye=dbl(b[0],b[1]);pr=dbl(a[0],a[1]);div=mk(a[0],a[1]);curl=mk(a[0],a[1]);
   }
   function use(p){gl.useProgram(p.p);return p.u}
   function blit(t){if(t){gl.viewport(0,0,t.w,t.h);gl.bindFramebuffer(gl.FRAMEBUFFER,t.fbo)}else{gl.viewport(0,0,c.width,c.height);gl.bindFramebuffer(gl.FRAMEBUFFER,null)}gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
   function step(dt){
     var v=vel.r(),u;
     u=use(P.curl);gl.uniform2f(u.texel,v.tx,v.ty);gl.uniform1i(u.uVelocity,v.bind(0));blit(curl);
-    u=use(P.vort);gl.uniform2f(u.texel,v.tx,v.ty);gl.uniform1i(u.uVelocity,v.bind(0));gl.uniform1i(u.uCurl,curl.bind(1));gl.uniform1f(u.curl,28);gl.uniform1f(u.dt,dt);blit(vel.w());vel.swap();
+    u=use(P.vort);gl.uniform2f(u.texel,v.tx,v.ty);gl.uniform1i(u.uVelocity,v.bind(0));gl.uniform1i(u.uCurl,curl.bind(1));gl.uniform1f(u.curl,18);gl.uniform1f(u.dt,dt);blit(vel.w());vel.swap();
     u=use(P.div);gl.uniform2f(u.texel,v.tx,v.ty);gl.uniform1i(u.uVelocity,vel.r().bind(0));blit(div);
     u=use(P.clear);gl.uniform1i(u.uTexture,pr.r().bind(0));gl.uniform1f(u.value,.8);blit(pr.w());pr.swap();
     u=use(P.pres);gl.uniform2f(u.texel,v.tx,v.ty);gl.uniform1i(u.uDivergence,div.bind(0));
-    for(var i=0;i<20;i++){gl.uniform1i(u.uPressure,pr.r().bind(1));blit(pr.w());pr.swap()}
+    for(var i=0;i<12;i++){gl.uniform1i(u.uPressure,pr.r().bind(1));blit(pr.w());pr.swap()}
     u=use(P.grad);gl.uniform2f(u.texel,v.tx,v.ty);gl.uniform1i(u.uPressure,pr.r().bind(0));gl.uniform1i(u.uVelocity,vel.r().bind(1));blit(vel.w());vel.swap();
-    u=use(P.adv);gl.uniform2f(u.texel,v.tx,v.ty);gl.uniform1i(u.uVelocity,vel.r().bind(0));gl.uniform1i(u.uSource,vel.r().bind(1));gl.uniform1f(u.dt,dt);gl.uniform1f(u.dissipation,.25);blit(vel.w());vel.swap();
-    gl.uniform1i(u.uVelocity,vel.r().bind(0));gl.uniform1i(u.uSource,dye.r().bind(1));gl.uniform1f(u.dissipation,1.5);blit(dye.w());dye.swap();
+    u=use(P.adv);gl.uniform2f(u.texel,v.tx,v.ty);gl.uniform1i(u.uVelocity,vel.r().bind(0));gl.uniform1i(u.uSource,vel.r().bind(1));gl.uniform1f(u.dt,dt);gl.uniform1f(u.dissipation,.6);blit(vel.w());vel.swap();
+    gl.uniform1i(u.uVelocity,vel.r().bind(0));gl.uniform1i(u.uSource,dye.r().bind(1));gl.uniform1f(u.dissipation,2.4);blit(dye.w());dye.swap();
   }
   function draw(){var u=use(P.disp);gl.uniform2f(u.texel,1,1);gl.uniform1i(u.uTexture,dye.r().bind(0));blit(null)}
   function splat(x,y,dx,dy,k){
-    var a=c.width/c.height,r=.32/100;if(a>1)r*=a;var u=use(P.splat);gl.uniform1f(u.aspect,a);gl.uniform2f(u.point,x,y);gl.uniform1f(u.radius,r);gl.uniform2f(u.texel,1,1);
+    var a=c.width/c.height,r=.22/100;if(a>1)r*=a;var u=use(P.splat);gl.uniform1f(u.aspect,a);gl.uniform2f(u.point,x,y);gl.uniform1f(u.radius,r);gl.uniform2f(u.texel,1,1);
     gl.uniform1i(u.uTarget,vel.r().bind(0));gl.uniform3f(u.color,dx,dy,0);blit(vel.w());vel.swap();
     gl.uniform1i(u.uTarget,dye.r().bind(0));gl.uniform3f(u.color,k,k,k);blit(dye.w());dye.swap();
     lastAct=performance.now();if(!running){running=true;last=lastAct;requestAnimationFrame(frame)}
@@ -956,7 +956,7 @@ html.pp-on,html.pp-on body{overflow:hidden}
     if(px===null){px=nx;py=ny;return}
     var a=c.width/c.height,dx=nx-px,dy=ny-py;if(a<1)dx*=a;else dy/=a;
     var sp=Math.hypot(dx,dy);px=nx;py=ny;if(sp<1e-5)return;
-    splat(nx,ny,dx*5200,dy*5200,Math.min(.2,.05+sp*8));
+    splat(nx,ny,dx*2600,dy*2600,Math.min(.1,.025+sp*4));
   }
   addEventListener('pointermove',function(e){move(e.clientX,e.clientY)},{passive:true});
   addEventListener('touchmove',function(e){var t=e.touches[0];if(t)move(t.clientX,t.clientY)},{passive:true});
