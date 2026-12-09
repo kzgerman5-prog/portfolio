@@ -104,7 +104,7 @@ section{padding-block:96px 24px}
 .acts .btn{min-height:46px;padding:0 20px;font-size:15px}
 .btn.is-soon{opacity:.5;cursor:not-allowed}
 .btn.is-soon::after{content:"soon";font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;border:1px solid currentColor;border-radius:999px;padding:1px 7px}
-.acts-note{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--dim);margin-top:-6px}
+.acts-note{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--dim);margin-top:12px;line-height:1.5}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips span{font-family:var(--mono);font-size:12px;padding:5px 11px;border:1px solid var(--line2);border-radius:999px;color:var(--mute)}
 .pc-r{position:relative;background:var(--panel2);border-left:1px solid var(--line);min-height:340px;display:flex;align-items:center;justify-content:center;padding:20px;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px;background-position:-1px -1px}
@@ -311,7 +311,7 @@ html.pp-on #site{transform:translateX(-6%) scale(.9);filter:brightness(.32);poin
 html.pp-on,html.pp-on body{overflow:hidden}
 .pp{position:fixed;inset:0;z-index:80;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;background:var(--bg);color:var(--ink);transform:translateX(104%);border-radius:32px 0 0 32px;box-shadow:-40px 0 120px rgba(0,0,0,.55);transition:transform .95s cubic-bezier(.7,0,.2,1),border-radius .95s cubic-bezier(.7,0,.2,1)}
 .pp.on{transform:none;border-radius:0}
-.pp-bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(16px,env(safe-area-inset-right,0px)) 14px max(16px,env(safe-area-inset-left,0px));padding-top:calc(14px + env(safe-area-inset-top,0px));pointer-events:none}
+.pp-bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(16px,env(safe-area-inset-right,0px)) 14px max(16px,env(safe-area-inset-left,0px));padding-top:calc(14px + env(safe-area-inset-top,0px));pointer-events:none;background:linear-gradient(to bottom,var(--bg) 0%,var(--bg) 62%,color-mix(in srgb,var(--bg) 0%,transparent) 100%);padding-bottom:26px}
 .pp-bar>*{pointer-events:auto}
 .pp-bar .mono{color:var(--dim)}
 .pp-back{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;min-height:44px;padding:0 18px;border:1px solid var(--line2);border-radius:999px;background:color-mix(in srgb,var(--bg) 60%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--ink);cursor:pointer;transition:background .25s,color .25s}
@@ -319,7 +319,7 @@ html.pp-on,html.pp-on body{overflow:hidden}
 .pp-back{white-space:nowrap}
 @media (max-width:520px){.pp-bar .mono{display:none}.pp-mirin .pp-hint{display:none}}
 .pp-back-end{margin:56px 0 24px}
-.pp-stage{position:relative;margin-top:-72px;padding-block:0}
+.pp-stage{position:relative;margin-top:-84px;padding-block:0}
 .pp-pin{position:sticky;top:0;height:100svh;overflow:hidden}
 .pp-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .pp-hint{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);color:var(--dim);white-space:nowrap}
@@ -371,7 +371,7 @@ html.pp-on,html.pp-on body{overflow:hidden}
 .bt-hero{padding-block:120px 40px}
 .bt-status{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border:1px solid var(--line2);border-radius:999px;color:var(--mute)}
 .bt-status i{width:8px;height:8px;border-radius:50%;background:var(--ink);animation:pulse 2s infinite}
-.bt-hero h1{font-family:var(--display);font-weight:800;font-size:clamp(60px,10vw,150px);line-height:.88;letter-spacing:-.05em;margin:26px 0 18px}
+.bt-hero h1{font-family:var(--display);font-weight:800;font-size:clamp(60px,10vw,150px);line-height:.95;letter-spacing:-.05em;margin:26px 0 30px}
 .bt-hero h1 em{font-style:normal;-webkit-text-stroke:2px var(--ink);color:transparent}
 .bt-quote{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:clamp(26px,3vw,38px);margin-bottom:18px}
 .bt-hero .pp-hint{position:static;transform:none;margin-top:30px}
