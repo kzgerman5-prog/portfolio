@@ -7,7 +7,7 @@
 <title>Khaize Portfolio</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <script>try{var m=localStorage.getItem("kz-mode");if(m==="light")document.documentElement.setAttribute("data-mode","light")}catch(e){}</script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
 <style>
 /* Layout concept: a black blueprint sheet that stays put while an editorial scroll of build-log entries slides over it.
    Boldness lives in the hero type and the stacking project sheets; everything else stays quiet. */
@@ -303,6 +303,104 @@ html[data-mode="light"] .hx-detail{background:rgba(255,255,255,.86)}
 html[data-mode="light"] .hx-pill2 a:hover,html[data-mode="light"] .hx-close:hover,html[data-mode="light"] .hx-all[aria-pressed="true"]{color:var(--bg)}
 @media (max-width:420px){.top nav a:nth-child(2){display:none}}
 
+
+/* ================= project pages ================= */
+#fl{z-index:95}
+#site{position:relative;z-index:1;transform-origin:30% 45%;transition:transform .95s cubic-bezier(.7,0,.2,1),filter .95s cubic-bezier(.7,0,.2,1)}
+html.pp-on #site{transform:translateX(-6%) scale(.9);filter:brightness(.32);pointer-events:none}
+html.pp-on,html.pp-on body{overflow:hidden}
+.pp{position:fixed;inset:0;z-index:80;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;background:var(--bg);color:var(--ink);transform:translateX(104%);border-radius:32px 0 0 32px;box-shadow:-40px 0 120px rgba(0,0,0,.55);transition:transform .95s cubic-bezier(.7,0,.2,1),border-radius .95s cubic-bezier(.7,0,.2,1)}
+.pp.on{transform:none;border-radius:0}
+.pp-bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(16px,env(safe-area-inset-right,0px)) 14px max(16px,env(safe-area-inset-left,0px));padding-top:calc(14px + env(safe-area-inset-top,0px));pointer-events:none}
+.pp-bar>*{pointer-events:auto}
+.pp-bar .mono{color:var(--dim)}
+.pp-back{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;min-height:44px;padding:0 18px;border:1px solid var(--line2);border-radius:999px;background:color-mix(in srgb,var(--bg) 60%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--ink);cursor:pointer;transition:background .25s,color .25s}
+.pp-back:hover{background:var(--ink);color:var(--bg)}
+.pp-back{white-space:nowrap}
+@media (max-width:520px){.pp-bar .mono{display:none}.pp-mirin .pp-hint{display:none}}
+.pp-back-end{margin:56px 0 24px}
+.pp-stage{position:relative;margin-top:-72px;padding-block:0}
+.pp-pin{position:sticky;top:0;height:100svh;overflow:hidden}
+.pp-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pp-hint{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);color:var(--dim);white-space:nowrap}
+.pp-body{padding-block:88px 40px}
+.pp-eyebrow{color:var(--dim)}
+.pp-body h2{font-family:var(--display);font-weight:700;font-size:clamp(30px,3.6vw,48px);line-height:1.05;letter-spacing:-.03em;margin:12px 0 16px;max-width:620px}
+.pp-lead{font-size:18px;color:var(--mute);max-width:620px;margin-bottom:24px}
+.pp-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:start}
+.pp-grid .log{margin-top:28px}
+.pp-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:64px}
+.pp-cards article{border:1px solid var(--line2);border-radius:16px;padding:24px;background:var(--panel)}
+.pp-cards h3{font-family:var(--display);font-size:24px;letter-spacing:-.02em;margin:10px 0 8px}
+.pp-cards p{color:var(--mute);font-size:15px}
+.pp-cards .mono{color:var(--amber)}
+.pp-chips{margin-top:40px}
+@media (max-width:820px){.pp-grid{grid-template-columns:minmax(0,1fr);gap:8px}.pp-cards{grid-template-columns:minmax(0,1fr)}.pp{border-radius:22px 0 0 22px}}
+
+/* Mirin: its own brand palette, from the logo */
+.pp-mirin{--bg:#1b1f2e;--panel:#22273a;--panel2:#2a3048;--ink:#ede8e1;--mute:#b9b6c4;--dim:#8d90a6;--line:rgba(237,232,225,.12);--line2:rgba(237,232,225,.26);--amber:#f1b443;--amber-ink:#1b1f2e;--ok:#f1b443;color-scheme:dark}
+.mr-hero{position:absolute;left:max(24px,6vw);top:22%;max-width:460px;transition:opacity .4s,transform .4s;pointer-events:none}
+.mr-hero .mono{color:#f1b443}
+.mr-hero h1{font-family:var(--display);font-weight:800;font-size:clamp(64px,10vw,150px);line-height:.9;letter-spacing:-.05em;margin:12px 0 14px}
+.mr-hero p{font-size:19px;color:var(--mute)}
+.mr-read{position:absolute;right:max(24px,5vw);bottom:36px;text-align:right;color:var(--dim)}
+.mr-read b{display:block;font-family:var(--display);font-size:52px;color:#f1b443;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.pp-mirin .btn.solid{background:#f1b443;border-color:#f1b443;color:#1b1f2e}
+@media (max-width:820px){.mr-hero{top:14%;left:20px;right:20px}.mr-read b{font-size:36px}}
+
+/* Sea Scroll: chaptered dot story */
+.pp-sea{--serif:'Instrument Serif',Georgia,'Times New Roman',serif}
+.ss-top{position:absolute;top:calc(76px + env(safe-area-inset-top,0px));left:max(16px,4vw);right:max(16px,4vw);display:flex;align-items:center;gap:20px}
+.ss-brand{font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:-.02em}
+.ss-track{position:relative;flex:1;height:1px;background:var(--line2);display:flex;justify-content:space-between}
+.ss-track i{width:6px;height:6px;border-radius:50%;background:var(--ink);margin-top:-2.5px}
+.ss-track b{position:absolute;top:-5px;left:0;width:11px;height:11px;border-radius:50%;border:1.5px solid var(--ink);background:var(--bg);transform:translateX(-50%)}
+.ss-num{font-family:var(--serif);font-style:italic;font-size:30px;line-height:1}
+.ss-chapters{position:absolute;left:max(16px,4vw);top:calc(130px + env(safe-area-inset-top,0px));width:min(440px,calc(100% - 32px))}
+.ss-ch{position:absolute;inset:0 auto auto 0;width:100%;opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.ss-ch.on{opacity:1;transform:none}
+.ss-ch .mono{color:var(--dim)}
+.ss-ch h2{font-family:var(--serif);font-weight:400;font-size:clamp(40px,4.8vw,68px);line-height:1;letter-spacing:-.01em;margin:12px 0 14px}
+.ss-ch h2 em{font-style:italic}
+.ss-ch p{color:var(--mute);font-size:17px;max-width:380px}
+.ss-foot{position:absolute;left:max(16px,4vw);bottom:26px;color:var(--dim);display:flex;flex-direction:column;gap:4px}
+.ss-foot b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:22px;text-transform:none;letter-spacing:0;color:var(--ink)}
+@media (max-width:820px){.ss-ch h2{font-size:38px}.ss-ch p{font-size:15px}.ss-top{gap:12px}.ss-brand{font-size:16px}}
+
+/* Becoming the Best */
+.bt-hero{padding-block:120px 40px}
+.bt-status{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border:1px solid var(--line2);border-radius:999px;color:var(--mute)}
+.bt-status i{width:8px;height:8px;border-radius:50%;background:var(--ink);animation:pulse 2s infinite}
+.bt-hero h1{font-family:var(--display);font-weight:800;font-size:clamp(60px,10vw,150px);line-height:.88;letter-spacing:-.05em;margin:26px 0 18px}
+.bt-hero h1 em{font-style:normal;-webkit-text-stroke:2px var(--ink);color:transparent}
+.bt-quote{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:clamp(26px,3vw,38px);margin-bottom:18px}
+.bt-hero .pp-hint{position:static;transform:none;margin-top:30px}
+.bt-pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:end;padding-block:40px}
+.bt-col{display:flex;flex-direction:column;gap:10px;min-width:0}
+.bt-bar{height:calc(var(--h,0) * 1px);min-height:64px;border:1px solid var(--line2);border-radius:14px 14px 4px 4px;background:linear-gradient(to top,var(--panel2),var(--panel));display:flex;flex-direction:column;justify-content:flex-start;padding:16px;overflow:hidden}
+.bt-bar b{font-family:var(--display);font-size:clamp(34px,4vw,56px);letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.bt-bar span{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.bt-col h3{font-family:var(--display);font-size:26px;letter-spacing:-.02em}
+.bt-col p{color:var(--mute);font-size:14px}
+.bt-now{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.bt-now article{border:1px solid var(--line2);border-radius:18px;padding:28px;background:var(--panel);display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.bt-now h3{font-family:var(--display);font-size:30px;letter-spacing:-.02em}
+.bt-now p{color:var(--mute)}
+.bt-now .mono{color:var(--dim)}
+.bt-next{border-style:dashed!important;background:transparent!important}
+@media (max-width:820px){.bt-pillars{grid-template-columns:repeat(2,minmax(0,1fr))}.bt-now{grid-template-columns:minmax(0,1fr)}}
+
+/* Syncparty */
+.sy-hero{position:absolute;left:max(24px,6vw);top:20%;max-width:520px;pointer-events:none}
+.sy-hero .mono{color:var(--dim)}
+.sy-hero h1{font-family:var(--display);font-weight:800;font-size:clamp(56px,9vw,128px);line-height:.9;letter-spacing:-.05em;margin:12px 0 14px}
+.sy-hero p{color:var(--mute);font-size:18px}
+.sy-read{position:absolute;right:max(24px,5vw);bottom:36px;text-align:right;color:var(--dim)}
+.sy-read b{text-transform:none;display:block;font-family:var(--display);font-size:52px;color:var(--ink);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+@media (max-width:820px){.sy-hero{top:13%;left:20px;right:20px}.sy-read b{font-size:36px}}
+
+@media (prefers-reduced-motion:reduce){#site,.pp{transition:none}}
+
 /* cursor ring */
 .ring{display:none!important;position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid var(--amber);border-radius:50%;pointer-events:none;z-index:70;opacity:0;transition:width .25s,height .25s,margin .25s,background .25s,opacity .3s}
 .ring.show{opacity:.9}
@@ -337,6 +435,7 @@ html[data-mode="light"] .hx-pill2 a:hover,html[data-mode="light"] .hx-close:hove
 <canvas id="fl" aria-hidden="true"></canvas>
 <div class="ring" id="ring" aria-hidden="true"></div>
 
+<div id="site">
 <header class="top">
   <div class="wrap">
     <a class="logo" href="#top">KHAIZE<i>.</i></a>
@@ -553,6 +652,150 @@ html[data-mode="light"] .hx-pill2 a:hover,html[data-mode="light"] .hx-close:hove
     </div>
   </div>
 </footer>
+</div>
+
+<!-- ================= PROJECT PAGES (open from the helix cards) ================= -->
+<div class="pp pp-mirin" id="pp-mirin" data-slug="mirin" role="dialog" aria-modal="true" aria-label="Mirin" hidden>
+  <div class="pp-bar"><button class="pp-back" type="button">← Back to work</button><span class="mono">01 // Mirin</span></div>
+  <section class="pp-stage mr-stage" style="height:300vh">
+    <div class="pp-pin">
+      <canvas class="pp-canvas" id="mrc" aria-hidden="true"></canvas>
+      <div class="mr-hero" id="mrHero">
+        <span class="mono">Self-improvement app</span>
+        <h1>Mirin</h1>
+        <p>Daily quests for your looks, body, studies and skills.</p>
+      </div>
+      <div class="mr-read mono"><span>Quest progress</span><b id="mrPct">000%</b></div>
+      <div class="pp-hint mono">Scroll to pave the ring ↓</div>
+    </div>
+  </section>
+  <section class="pp-body wrap">
+    <div class="pp-grid">
+      <div>
+        <span class="mono pp-eyebrow">What it is</span>
+        <h2>One free app for the whole self-improvement loop.</h2>
+        <p class="pp-lead">Five separate apps (habits, gym, study, journal, sleep) replaced by one that rewards you with XP for showing up. An AI coach built on the Gemini API helps along the way.</p>
+        <div class="acts"><a class="btn mag solid plat-web" data-link="mirinWeb" href="#" target="_blank" rel="noopener">Visit website <span aria-hidden="true">↗</span></a><a class="btn mag plat-apk" data-link="mirinApk" href="#" target="_blank" rel="noopener">Download APK <span aria-hidden="true">↓</span></a></div>
+        <p class="acts-note">Website: laptop and iOS · APK: Android</p>
+      </div>
+      <dl class="log">
+        <dt>Decision</dt><dd>Free for everyone. Donations keep it running. Your XP, workouts, journal and photos stay on your own phone.</dd>
+        <dt>Ships as</dt><dd>A web app on Render, plus an Android APK packaged from the same site, so one update reaches both.</dd>
+        <dt>Status</dt><dd>In development.</dd>
+      </dl>
+    </div>
+    <div class="pp-cards">
+      <article><span class="mono">01</span><h3>Today</h3><p>Habits, the five daily salah (optional), and your Google Calendar events in one list.</p></article>
+      <article><span class="mono">02</span><h3>Train</h3><p>Your goal, kit, days and injuries build an 8-week program, with weekly check-ins, records, sets per muscle and body weight.</p></article>
+      <article><span class="mono">03</span><h3>Study</h3><p>Exam planner by subject, flashcard decks, and cards made from your own notes.</p></article>
+      <article><span class="mono">04</span><h3>Skills and goals</h3><p>Step-by-step paths, and an AI you can ask about any goal.</p></article>
+      <article><span class="mono">05</span><h3>Mind and body</h3><p>Focus timer, breathing, sleep, journal, and first-vs-latest progress photos.</p></article>
+      <article><span class="mono">06</span><h3>Accountability</h3><p>XP and a 12-week history, a leaderboard, a partner, and help to quit a habit when an urge hits.</p></article>
+    </div>
+    <div class="chips pp-chips"><span>Node.js</span><span>JavaScript PWA</span><span>Gemini API</span><span>Google Calendar</span><span>Web Push</span><span>Render</span><span>Android (PWABuilder)</span></div>
+    <button class="pp-back pp-back-end" type="button">← Back to work</button>
+  </section>
+</div>
+
+<div class="pp pp-sea" id="pp-sea-scroll" data-slug="sea-scroll" role="dialog" aria-modal="true" aria-label="Sea Scroll" hidden>
+  <div class="pp-bar"><button class="pp-back" type="button">← Back to work</button><span class="mono">02 // Sea Scroll</span></div>
+  <section class="pp-stage ss-stage" style="height:520vh">
+    <div class="pp-pin">
+      <canvas class="pp-canvas" id="ssc" aria-hidden="true"></canvas>
+      <div class="ss-top">
+        <span class="ss-brand">Sea/Scroll</span>
+        <div class="ss-track" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b id="ssMark"></b></div>
+        <span class="ss-num" id="ssNum">01</span>
+      </div>
+      <div class="ss-chapters">
+        <div class="ss-ch on"><span class="mono">Chapter 01 · Write</span><h2>A letter, <em>written slowly.</em></h2><p>Write to anyone. There's no instant send. Your letter sets off on a journey that takes up to seven days.</p></div>
+        <div class="ss-ch"><span class="mono">Chapter 02 · Take flight</span><h2>Pigeons <em>over land.</em></h2><p>Pigeons fly great circles to the coast, then hand the letter over to a sea scroll.</p></div>
+        <div class="ss-ch"><span class="mono">Chapter 03 · The sea</span><h2>Scrolls <em>over water.</em></h2><p>A 0.5° land and sea grid keeps every sea leg on the water, through Suez, Panama and the Bosphorus.</p></div>
+        <div class="ss-ch"><span class="mono">Chapter 04 · The route</span><h2>578 places, <em>real routes.</em></h2><p>Anyone in a place the letter passes can keep it, and it stops, or take a copy, and it goes on.</p></div>
+        <div class="ss-ch"><span class="mono">Chapter 05 · Arrival</span><h2>Worth <em>the wait.</em></h2><p>A reply must travel within a third of the time its writer took to receive the letter.</p></div>
+      </div>
+      <div class="ss-foot mono"><span>Now</span><b id="ssName">Write</b></div>
+    </div>
+  </section>
+  <section class="pp-body wrap">
+    <div class="pp-grid">
+      <div>
+        <span class="mono pp-eyebrow">Status</span>
+        <h2>A working prototype, built only on free services.</h2>
+        <p class="pp-lead">Write, send, claim, reply, chat, reports and a sent list all work on your device. Four pages: Sky, Write, Inbox and Sent, with a live wind overlay from Open-Meteo.</p>
+        <div class="acts"><a class="btn mag solid plat-web" data-link="seaWeb" href="#" target="_blank" rel="noopener">Visit website <span aria-hidden="true">↗</span></a><a class="btn mag plat-apk" data-link="seaApk" href="#" target="_blank" rel="noopener">Download APK <span aria-hidden="true">↓</span></a></div>
+        <p class="acts-note">Website: laptop and iOS · APK: Android</p>
+      </div>
+      <dl class="log">
+        <dt>Backend</dt><dd>Supabase with Google sign-in, rate limits and moderation rules. Passes 109 rule checks locally; not yet run against a live project.</dd>
+        <dt>Postmaster</dt><dd>A clearly labelled AI sender plans real routes and writes letters with Gemini, until enough people join.</dd>
+        <dt>Context</dt><dd>A university project. Installable to a home screen as a PWA.</dd>
+      </dl>
+    </div>
+    <div class="chips pp-chips"><span>React</span><span>TypeScript</span><span>Vite</span><span>MapLibre</span><span>Supabase / Postgres</span><span>Gemini API</span><span>PWA</span></div>
+    <button class="pp-back pp-back-end" type="button">← Back to work</button>
+  </section>
+</div>
+
+<div class="pp pp-btb" id="pp-btb" data-slug="btb" role="dialog" aria-modal="true" aria-label="Becoming the Best" hidden>
+  <div class="pp-bar"><button class="pp-back" type="button">← Back to work</button><span class="mono">03 // Becoming the Best</span></div>
+  <section class="bt-hero wrap">
+    <span class="bt-status mono"><i></i>In progress · paid membership coming</span>
+    <h1>Becoming<br>the <em>Best</em></h1>
+    <p class="bt-quote">"Nothing about you is fixed."</p>
+    <p class="pp-lead">A self-improvement site on willful self-reconstruction, made for South Asians first and open to everyone. It's being rebuilt, and a paid membership is on the way.</p>
+    <div class="pp-hint mono">Scroll to raise the pillars ↓</div>
+  </section>
+  <section class="bt-pillars wrap" id="btPillars">
+    <div class="bt-col" data-n="26"><div class="bt-bar"><b>00</b><span>sections</span></div><h3>Mind</h3><p>Brain and Behaviour: learning, memory, focus, discipline, speaking, presence.</p></div>
+    <div class="bt-col" data-n="14"><div class="bt-bar"><b>00</b><span>sections</span></div><h3>Body</h3><p>Sleep, training, desi protein, calories, body-fat tools and supplements.</p></div>
+    <div class="bt-col" data-n="14"><div class="bt-bar"><b>00</b><span>sections</span></div><h3>Looks</h3><p>Skin, hair, beard, face structure, posture and style for brown features.</p></div>
+    <div class="bt-col" data-n="12"><div class="bt-bar"><b>00</b><span>sections</span></div><h3>Money</h3><p>Three starting tracks, budgeting, investing basics and building a business.</p></div>
+  </section>
+  <section class="pp-body wrap">
+    <div class="bt-now">
+      <article><span class="mono">Now</span><h3>Free at becomingthebest.cv</h3><p>The four pillars, a searchable protocol library, a "Your first week" quick start, a manifesto and a blog. Dark mode by default.</p><a class="btn mag solid" href="https://becomingthebest.cv" target="_blank" rel="noopener">Visit the site <span aria-hidden="true">↗</span></a></article>
+      <article class="bt-next"><span class="mono">Next · in progress</span><h3>A paid membership</h3><p>The site is being rebuilt with a paid tier on top. Details and pricing will come when it's ready.</p><span class="pill">Coming soon</span></article>
+    </div>
+    <div class="chips pp-chips"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Vercel</span></div>
+    <button class="pp-back pp-back-end" type="button">← Back to work</button>
+  </section>
+</div>
+
+<div class="pp pp-sync" id="pp-syncparty" data-slug="syncparty" role="dialog" aria-modal="true" aria-label="Syncparty" hidden>
+  <div class="pp-bar"><button class="pp-back" type="button">← Back to work</button><span class="mono">04 // Syncparty</span></div>
+  <section class="pp-stage sy-stage" style="height:240vh">
+    <div class="pp-pin">
+      <canvas class="pp-canvas" id="syc" aria-hidden="true"></canvas>
+      <div class="sy-hero">
+        <span class="mono">Watch together</span>
+        <h1>Syncparty</h1>
+        <p>Stream a video and watch it together while you call or text. No account. You just share a link.</p>
+      </div>
+      <div class="sy-read mono"><span id="syState">Out of sync</span><b id="syLag">1.20s</b></div>
+    </div>
+  </section>
+  <section class="pp-body wrap">
+    <div class="pp-grid">
+      <div>
+        <span class="mono pp-eyebrow">How it works</span>
+        <h2>One link. Everyone in the same second.</h2>
+        <p class="pp-lead">The host creates a room and shares a code or invite link. Guests type a display name and join. Only play, pause and seek signals are shared, and each person streams the video in their own player.</p>
+        <div class="acts"><a class="btn mag solid" data-link="sync" href="#" target="_blank" rel="noopener">Open Syncparty <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <ul class="feats">
+        <li><b>Sources:</b> YouTube links or a direct MP4</li>
+        <li><b>Host controls</b> playback, and can change the video at any time</li>
+        <li><b>Force re-sync</b> for anyone who drifts, and retry when a connection drops</li>
+        <li><b>Party chat</b> and a live count of who's in the room</li>
+        <li><b>Calls:</b> optional voice and video for up to 70 people, hosted by Freifunk München; not end-to-end encrypted, and the page says so</li>
+      </ul>
+    </div>
+    <div class="chips pp-chips"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>YouTube embed</span><span>GitHub Pages</span></div>
+    <button class="pp-back pp-back-end" type="button">← Back to work</button>
+  </section>
+</div>
+
 
 <script>
 (function(){
@@ -821,6 +1064,7 @@ html[data-mode="light"] .hx-pill2 a:hover,html[data-mode="light"] .hx-close:hove
   }
   function frame(){
     if(!vis)return;
+    if(document.documentElement.classList.contains('pp-on')){requestAnimationFrame(frame);return}
     pC+=(pT-pC)*(reduce?1:.09);apply(pC);
     if(!reduce)fan.rotation.y+=.06;
     R.render(scene,cam);requestAnimationFrame(frame);
@@ -1009,7 +1253,7 @@ html[data-mode="light"] .hx-pill2 a:hover,html[data-mode="light"] .hx-close:hove
 
   function go(i,open){viewAll=false;setAll();pend=open?i:-1;if(openIdx!==i)closeDetail();
     var top=stopFor(i);if(Math.abs(top-scrollY)<4){tgt=i}else window.scrollTo({top:top,behavior:reduce?'auto':'smooth'})}
-  function openDetail(i){openIdx=i;arts.forEach(function(a,k){a.hidden=k!==i});detail.hidden=false;detail.scrollTop=0}
+  function openDetail(i){if(window.kzOpenPage){window.kzOpenPage(i);return}openIdx=i;arts.forEach(function(a,k){a.hidden=k!==i});detail.hidden=false;detail.scrollTop=0}
   function closeDetail(){if(openIdx<0)return;openIdx=-1;detail.hidden=true}
   document.getElementById('hxClose').addEventListener('click',closeDetail);
   addEventListener('keydown',function(e){if(e.key==='Escape')closeDetail()});
@@ -1042,6 +1286,7 @@ html[data-mode="light"] .hx-pill2 a:hover,html[data-mode="light"] .hx-close:hove
   var clock=new THREE.Clock(),last=0;
   function frame(){
     if(!vis)return;requestAnimationFrame(frame);
+    if(document.documentElement.classList.contains('pp-on'))return;
     var t=clock.getElapsedTime(),dt=Math.min(.05,t-last);last=t;
     var prev=cur;cur+=(tgt-cur)*(reduce?1:Math.min(1,dt*6));vel=Math.abs(cur-prev)/Math.max(dt,.001);
     allK+=((viewAll?1:0)-allK)*Math.min(1,dt*4);
@@ -1102,6 +1347,193 @@ html[data-mode="light"] .hx-pill2 a:hover,html[data-mode="light"] .hx-close:hove
     var vt=document.startViewTransition(function(){apply(next)});
     vt.ready.then(function(){root.animate({maskSize:sz,maskPosition:ps,webkitMaskSize:sz,webkitMaskPosition:ps},{duration:1050,easing:'cubic-bezier(.62,0,.24,1)',pseudoElement:'::view-transition-new(root)'})}).catch(function(){});
   });
+})();
+</script>
+
+
+<script>
+/* =====================================================================
+   PROJECT PAGES — open from the helix cards. The site slides back and a
+   full page sweeps in. Each page runs its own scroll-driven scene only
+   while it's open.
+   ===================================================================== */
+(function(){
+  var root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var SLUGS=['mirin','sea-scroll','btb','syncparty'];
+  function clamp(v){return v<0?0:v>1?1:v}
+  function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+  function lerp(a,b,t){return a+(b-a)*t}
+  function stageP(page,stage){var r=stage.getBoundingClientRect();var span=stage.offsetHeight-page.clientHeight;return span>0?clamp(-r.top/span):0}
+
+  /* ---------------- Mirin: a gold ball paves the logo ring ---------------- */
+  function mirin(page){
+    var cv=page.querySelector('#mrc'),stage=page.querySelector('.mr-stage'),hero=page.querySelector('#mrHero'),pct=page.querySelector('#mrPct'),hint=page.querySelector('.pp-hint');
+    if(!window.THREE)return null;
+    var R3;try{R3=new THREE.WebGLRenderer({canvas:cv,antialias:true})}catch(e){return null}
+    R3.setPixelRatio(Math.min(devicePixelRatio||1,1.75));R3.setClearColor(0x1b1f2e,1);
+    var sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(34,1,.1,100);
+    sc.add(new THREE.AmbientLight(0xffffff,.42));
+    var key=new THREE.DirectionalLight(0xfff2dc,1.05);key.position.set(3,4,7);sc.add(key);
+    var vio=new THREE.PointLight(0x9a7cff,1.7,22);vio.position.set(-4.5,-3.5,2.5);sc.add(vio);
+    var warm=new THREE.PointLight(0xffd27a,.9,22);warm.position.set(4.5,3.5,-1.5);sc.add(warm);
+    var g=new THREE.Group();sc.add(g);
+    var R=2,T=.42;
+    var track=new THREE.Mesh(new THREE.TorusGeometry(R,T*.9,48,260),new THREE.MeshPhysicalMaterial({color:0x2f3650,roughness:.42,metalness:.05,clearcoat:.7,clearcoatRoughness:.35}));g.add(track);
+    var uArc={value:0};
+    var goldM=new THREE.MeshPhysicalMaterial({color:0xf1b443,roughness:.3,metalness:.18,clearcoat:1,clearcoatRoughness:.18});
+    var arcM=goldM.clone();
+    arcM.onBeforeCompile=function(sh){sh.uniforms.uArc=uArc;
+      sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vOP;').replace('#include <begin_vertex>','#include <begin_vertex>\nvOP=position;');
+      sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vOP;uniform float uArc;').replace('void main() {','void main() {\nfloat ang=atan(vOP.x,vOP.y);if(ang<0.)ang+=6.2831853;if(ang>uArc)discard;')};
+    var arc=new THREE.Mesh(new THREE.TorusGeometry(R,T*1.035,48,260),arcM);g.add(arc);
+    var capG=new THREE.SphereGeometry(T*1.035,48,32);
+    var cap=new THREE.Mesh(capG,goldM);cap.position.set(0,R,0);g.add(cap);
+    var ball=new THREE.Mesh(capG,new THREE.MeshPhysicalMaterial({color:0xf6bf52,roughness:.16,metalness:.45,clearcoat:1,clearcoatRoughness:.08}));g.add(ball);
+    var dot=new THREE.Mesh(new THREE.SphereGeometry(.47,48,32),new THREE.MeshStandardMaterial({color:0xede8e1,roughness:.9}));dot.scale.setScalar(.001);g.add(dot);
+    var W=1,H=1;
+    function size(){var b=cv.getBoundingClientRect();W=Math.max(1,b.width);H=Math.max(1,b.height);R3.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix()}
+    function backOut(t){var c=1.9;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)}
+    function frame(t){
+      var p=stageP(page,stage),e=ease(clamp(p/.78)),a=e*Math.PI*1.5;
+      uArc.value=a;cap.visible=a>.02;
+      ball.position.set(R*Math.sin(a),R*Math.cos(a),reduce?0:Math.sin(t*2.2)*.04*(1-e));
+      var d=clamp((p-.8)/.16);dot.scale.setScalar(Math.max(.001,d>0?backOut(d):0));
+      var c=ease(clamp(p/.9)),far=cam.aspect<1?Math.max(1,1.05/cam.aspect):1;
+      var ox=0;
+      cam.position.set((lerp(1.9,0,c)+ox)*far,lerp(-7.4,0,c)*far,lerp(5.8,11.2,c)*far);cam.lookAt(ox,cam.aspect<1?lerp(-.6,-.4,c):0,0);
+      g.rotation.z=reduce?0:lerp(.55,0,c);g.position.x=cam.aspect<1?0:lerp(1.9,0,c);g.position.y=cam.aspect<1?lerp(-1.2,-.2,c):0;
+      hero.style.opacity=String(1-clamp(p/.14));hero.style.transform='translateY('+(-30*clamp(p/.14))+'px)';
+      pct.textContent=('00'+Math.round(e*75)).slice(-3)+'%';if(hint)hint.style.opacity=String(1-clamp(p/.05));
+      R3.render(sc,cam);
+    }
+    return{size:size,frame:frame};
+  }
+
+  /* ---------------- Sea Scroll: dots that reshape chapter by chapter ---------------- */
+  function sea(page){
+    var cv=page.querySelector('#ssc'),stage=page.querySelector('.ss-stage'),ctx=cv.getContext('2d');
+    var chs=[].slice.call(page.querySelectorAll('.ss-ch')),mark=page.querySelector('#ssMark'),num=page.querySelector('#ssNum'),nm=page.querySelector('#ssName');
+    var NAMES=['Write','Take flight','The sea','The route','Arrival'];
+    var N=innerWidth<820?1800:3200,DW=480,DH=300,W=1,H=1,dpr=1,ink='#fff';
+    var jit=new Float32Array(N);for(var i=0;i<N;i++)jit[i]=Math.random();
+    function sample(draw,meta){
+      var oc=document.createElement('canvas');oc.width=DW;oc.height=DH;var x=oc.getContext('2d');x.fillStyle='#fff';x.strokeStyle='#fff';x.lineCap='round';x.lineJoin='round';draw(x);
+      var d=x.getImageData(0,0,DW,DH).data,pts=[];for(var y=0;y<DH;y+=2)for(var xx=0;xx<DW;xx+=2)if(d[(y*DW+xx)*4+3]>120)pts.push(xx,y);
+      var o=new Float32Array(N*2),m=new Float32Array(N),n=pts.length/2;
+      for(var k=0;k<N;k++){var j=(Math.random()*n|0)*2;o[k*2]=pts[j]+(Math.random()-.5)*2;o[k*2+1]=pts[j+1]+(Math.random()-.5)*2;m[k]=meta?meta(o[k*2],o[k*2+1]):0}
+      return{p:o,m:m};
+    }
+    function rr(x,X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()}
+    var S=[];
+    S.push(sample(function(x){rr(x,95,85,290,130,6);x.fill();rr(x,62,62,44,176,20);x.fill();rr(x,374,62,44,176,20);x.fill();
+      x.globalCompositeOperation='destination-out';for(var l=0;l<5;l++)x.fillRect(132,112+l*20,l==4?120:215,5);x.globalCompositeOperation='source-over'}));
+    S.push(sample(function(x){x.beginPath();x.ellipse(236,182,96,46,-.12,0,7);x.fill();x.beginPath();x.arc(330,148,30,0,7);x.fill();
+      x.beginPath();x.moveTo(356,140);x.lineTo(392,150);x.lineTo(356,158);x.fill();
+      x.beginPath();x.moveTo(150,180);x.lineTo(70,150);x.lineTo(82,206);x.lineTo(156,200);x.fill();
+      x.beginPath();x.moveTo(214,160);x.lineTo(296,36);x.lineTo(318,58);x.lineTo(272,168);x.fill();
+      x.beginPath();x.moveTo(198,164);x.lineTo(168,52);x.lineTo(198,58);x.lineTo(250,168);x.fill()},function(px,py){return py<150?Math.min(1,(150-py)/110):0}));
+    var sea={p:new Float32Array(N*2),m:new Float32Array(N)};
+    for(var s=0;s<N;s++){var r=Math.pow(Math.random(),.75),yy=70+225*r,spread=140+440*r;sea.p[s*2]=240+(Math.random()-.5)*spread;sea.p[s*2+1]=yy;sea.m[s]=r}
+    S.push(sea);
+    var route={p:new Float32Array(N*2),m:new Float32Array(N)};
+    function bz(t,a,b,c,d){var u=1-t;return u*u*u*a+3*u*u*t*b+3*u*t*t*c+t*t*t*d}
+    var blobs=[[70,240],[150,90],[300,250],[420,80],[250,150]];
+    for(var q=0;q<N;q++){if(Math.random()<.7){var t=Math.random();route.p[q*2]=bz(t,40,150,330,440)+(Math.random()-.5)*3;route.p[q*2+1]=bz(t,240,30,280,90)+(Math.random()-.5)*3;route.m[q]=t}
+      else{var b=blobs[Math.random()*blobs.length|0],ang=Math.random()*6.28,rad=Math.abs((Math.random()+Math.random()-1))*34;route.p[q*2]=b[0]+Math.cos(ang)*rad*1.3;route.p[q*2+1]=b[1]+Math.sin(ang)*rad;route.m[q]=-1}}
+    S.push(route);
+    S.push(sample(function(x){x.lineWidth=11;x.strokeRect(105,72,270,170);x.beginPath();x.moveTo(105,72);x.lineTo(240,170);x.lineTo(375,72);x.stroke();x.beginPath();x.arc(240,170,24,0,7);x.fill()}));
+    var K=S.length,X=new Float32Array(N),Y=new Float32Array(N);
+    function size(){var b=cv.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);W=Math.max(1,b.width);H=Math.max(1,b.height);cv.width=W*dpr;cv.height=H*dpr;ink=getComputedStyle(page).color}
+    var lastCh=-1;
+    function frame(t){
+      var p=stageP(page,stage),c=p*(K-1),i=Math.min(K-2,Math.floor(c)),f=c-i;
+      var m=reduce?(f>.5?1:0):clamp((f-.45)/.55);
+      var A=S[i],B=S[i+1];
+      var narrow=W<820,sc=narrow?Math.min(W/DW*.92,H/DH*.5):Math.min(W/DW*.62,H/DH*.95),ox=narrow?(W-DW*sc)/2:W*.36,oy=narrow?H*.42:(H-DH*sc)/2+H*.04;
+      var wFlap=(i===1?1-m:0)+(i===0?m:0),wSea=(i===2?1-m:0)+(i===1?m:0),wRoute=(i===3?1-m:0)+(i===2?m:0);
+      var impact=i===2?clamp(f/.45):0,travel=(t*.12)%1;
+      ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);ctx.fillStyle=ink;
+      for(var k=0;k<N;k++){
+        var mm=reduce?m:ease(clamp(m*1.35-jit[k]*.35));
+        var ax=A.p[k*2],ay=A.p[k*2+1],bx=B.p[k*2],by=B.p[k*2+1];
+        var x=ax+(bx-ax)*mm,y=ay+(by-ay)*mm;
+        if(mm>0&&mm<1&&!reduce){var sw=Math.sin(mm*Math.PI);x+=Math.sin(jit[k]*20+t)*18*sw;y+=Math.cos(jit[k]*17+t)*14*sw}
+        if(wFlap>0&&!reduce){var wm=i===1?A.m[k]*(1-mm):B.m[k]*mm;y+=Math.sin(t*7)*wm*42*wFlap}
+        var size=1.3,alpha=.85;
+        if(wSea>0){var dp=i===2?A.m[k]:B.m[k];
+          if(!reduce)y+=(Math.sin(x*.035+t*1.6+dp*4)*(3+dp*9))*wSea;
+          var dx=x-240,dy=(y-170)*1.6,rd=Math.sqrt(dx*dx+dy*dy);
+          if(impact>0){y+=(-22*Math.exp(-rd*rd/2200)+Math.sin(rd*.09-t*5)*Math.exp(-rd/130)*7)*impact*wSea;
+            if(rd<46&&jit[k]<.22){y-=(1-Math.pow(impact*2-1,2))*(60+jit[k]*160)*wSea;x+=dx*.4*impact*wSea}}
+          alpha=.35+dp*.6}
+        if(wRoute>0){var rt=i===3?A.m[k]:B.m[k];if(rt>=0&&Math.abs(rt-travel)<.035){size=3.2;alpha=1}}
+        ctx.globalAlpha=alpha;ctx.fillRect(ox+x*sc,oy+y*sc,size,size);
+      }
+      ctx.globalAlpha=1;
+      var ch=Math.round(c);if(ch!==lastCh){lastCh=ch;chs.forEach(function(e,j){e.classList.toggle('on',j===ch)});num.textContent='0'+(ch+1);nm.textContent=NAMES[ch]}
+      mark.style.left=(p*100)+'%';
+    }
+    return{size:size,frame:frame};
+  }
+
+  /* ---------------- Becoming the Best: pillars rise into view ---------------- */
+  function btb(page){
+    var cols=[].slice.call(page.querySelectorAll('.bt-col')),cur=cols.map(function(){return 0});
+    function size(){}
+    function frame(){
+      var vh=page.clientHeight,max=Math.min(360,vh*.42);
+      cols.forEach(function(col,i){var r=col.getBoundingClientRect(),n=+col.dataset.n;
+        var tg=reduce?1:clamp((vh-r.bottom+max*1.1)/(vh*.55)-i*.08);cur[i]+=(tg-cur[i])*.08;
+        col.querySelector('.bt-bar').style.setProperty('--h',String(Math.round(max*(n/26)*cur[i])));
+        col.querySelector('b').textContent=('0'+Math.round(n*cur[i])).slice(-2)});
+    }
+    return{size:size,frame:frame};
+  }
+
+  /* ---------------- Syncparty: two playheads lock together ---------------- */
+  function sync(page){
+    var cv=page.querySelector('#syc'),stage=page.querySelector('.sy-stage'),ctx=cv.getContext('2d'),st=page.querySelector('#syState'),lag=page.querySelector('#syLag');
+    var W=1,H=1,dpr=1,ink='#fff',dim='#888';
+    function size(){var b=cv.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);W=Math.max(1,b.width);H=Math.max(1,b.height);cv.width=W*dpr;cv.height=H*dpr;var cs=getComputedStyle(page);ink=cs.color;dim=cs.getPropertyValue('--dim')||'#888'}
+    function frame(t){
+      var p=stageP(page,stage),e=ease(clamp(p/.85)),off=(1-e)*2.4,tt=reduce?0:t;
+      ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+      var cy=H*(W<820?.66:.6),amp=Math.min(70,H*.09),k=W<820?.02:.012;
+      [[0,ink,2.2],[off,dim,1.6]].forEach(function(w){ctx.strokeStyle=w[1];ctx.lineWidth=w[2];ctx.beginPath();
+        for(var x=0;x<=W;x+=4){var y=cy+Math.sin(x*k-tt*2+w[0])*amp*(.6+.4*Math.sin(x*.003+tt*.5));x?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke()});
+      var px=W*.5;ctx.fillStyle=ink;[0,off].forEach(function(o,j){var y=cy+Math.sin(px*k-tt*2+o)*amp*(.6+.4*Math.sin(px*.003+tt*.5));ctx.beginPath();ctx.arc(px,y,j?6:8,0,7);j?(ctx.lineWidth=2,ctx.stroke()):ctx.fill()});
+      var s=(1-e)*1.2;lag.textContent=s.toFixed(2)+'s';st.textContent=s<.02?'In sync':'Out of sync';
+    }
+    return{size:size,frame:frame};
+  }
+
+  var MAKERS={'mirin':mirin,'sea-scroll':sea,'btb':btb,'syncparty':sync},inst={},openSlug=null,raf=0,clock0=performance.now();
+  function loop(){if(!openSlug)return;var x=inst[openSlug];if(x)x.frame((performance.now()-clock0)/1000);raf=requestAnimationFrame(loop)}
+  function pageEl(slug){return document.getElementById('pp-'+slug)}
+  function open(slug,push){
+    var el=pageEl(slug);if(!el)return;
+    if(openSlug&&openSlug!==slug)close(true);
+    openSlug=slug;el.hidden=false;el.scrollTop=0;
+    if(!inst[slug]&&MAKERS[slug])inst[slug]=MAKERS[slug](el);
+    var x=inst[slug];if(x){x.size();x.frame(0)}
+    void el.offsetWidth;el.classList.add('on');root.classList.add('pp-on');
+    if(push)try{history.pushState({pp:slug},'','#'+slug)}catch(e){}
+    cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
+    setTimeout(function(){var b=el.querySelector('.pp-back');if(b)b.focus({preventScroll:true})},reduce?0:500);
+  }
+  function close(quick){
+    if(!openSlug)return;var el=pageEl(openSlug),slug=openSlug;openSlug=null;
+    el.classList.remove('on');root.classList.remove('pp-on');
+    setTimeout(function(){if(openSlug!==slug)el.hidden=true},quick||reduce?0:950);
+    if(location.hash==='#'+slug)try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+    var w=document.getElementById('work');if(w&&!quick){var c=w.querySelector('#hxc');if(c)c.focus&&0}
+  }
+  [].forEach.call(document.querySelectorAll('.pp-back'),function(b){b.addEventListener('click',function(){close()})});
+  addEventListener('keydown',function(e){if(e.key==='Escape'&&openSlug)close()});
+  addEventListener('popstate',function(){var h=location.hash.slice(1);if(SLUGS.indexOf(h)>=0)open(h,false);else close()});
+  addEventListener('resize',function(){if(openSlug&&inst[openSlug])inst[openSlug].size()});
+  window.kzOpenPage=function(i){open(SLUGS[i],true)};
+  var h0=location.hash.slice(1);if(SLUGS.indexOf(h0)>=0){var el0=pageEl(h0);el0.style.transition='none';open(h0,false);void el0.offsetWidth;el0.style.transition=''}
 })();
 </script>
 
