@@ -190,7 +190,7 @@ footer{padding-bottom:max(40px,env(safe-area-inset-bottom,0px))}
 
 
 /* ---- Spinal-cord helix carousel (projects) ---- */
-.hx{position:relative;height:550vh;padding-block:0;background:#050508}
+.hx{position:relative;height:780vh;padding-block:0;background:#050508}
 .hx-pin{position:sticky;top:calc(env(safe-area-inset-top,0px) + 64px);height:calc(100svh - 64px - env(safe-area-inset-top,0px));overflow:hidden}
 #hxc{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
 #hxc.hov{cursor:pointer}
@@ -405,6 +405,12 @@ html.pp-on,html.pp-on body{overflow:hidden}
 .fl-read{position:absolute;right:max(24px,5vw);bottom:36px;text-align:right;color:var(--dim)}
 .fl-read b{text-transform:none;display:block;font-family:var(--display);font-size:52px;color:var(--ink);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 @media (max-width:820px){.fl-hero{top:13%;left:20px;right:20px}.fl-read b{font-size:36px}}
+/* My Space: Sea Scroll's chapter layout in a pink accent */
+.pp-space{--acc:#FF8FC7}
+.pp-space .ss-ch h2 em{color:var(--acc)}
+.pp-space .ss-track b{border-color:var(--acc)}
+.pp-space .pp-eyebrow{color:var(--acc)}
+.pp-space .btn.solid{background:var(--acc);border-color:var(--acc);color:#09090b}
 
 @media (prefers-reduced-motion:reduce){#site,.pp{transition:none}}
 
@@ -474,7 +480,7 @@ html.pp-on,html.pp-on body{overflow:hidden}
       <div><small>Studying</small>B.Tech ME</div>
       <div><small>Minor</small>CSE</div>
       <div><small>Based in</small>Vellore, IN</div>
-      <div><small>Projects</small>9 built</div>
+      <div><small>Projects</small>11 built</div>
     </div>
   </div>
 </div>
@@ -508,7 +514,7 @@ html.pp-on,html.pp-on body{overflow:hidden}
       <button class="hx-burger" id="hxBurger" type="button" aria-label="Toggle project index" aria-expanded="true"><span></span><span></span><span></span></button>
       <div class="hx-pill2"><a href="#work">Work</a><span aria-hidden="true"></span><a href="#contact">Contact</a></div>
     </div>
-    <div class="hx-title"><span class="mono">Built at VIT · 5 projects</span></div>
+    <div class="hx-title"><span class="mono">Built at VIT · 7 projects</span></div>
     <nav class="hx-index" id="hxIndex" aria-label="Project index">
       <p class="hx-q mono">What are you looking for?</p>
       <ol>
@@ -517,10 +523,12 @@ html.pp-on,html.pp-on body{overflow:hidden}
           <li><button type="button" data-i="2"><i aria-hidden="true">→</i><span class="mono">03 //</span>Becoming the Best</button></li>
           <li><button type="button" data-i="3"><i aria-hidden="true">→</i><span class="mono">04 //</span>Syncparty</button></li>
           <li><button type="button" data-i="4"><i aria-hidden="true">→</i><span class="mono">05 //</span>Micro Works Flows</button></li>
+          <li><button type="button" data-i="5"><i aria-hidden="true">→</i><span class="mono">06 //</span>PadLink</button></li>
+          <li><button type="button" data-i="6"><i aria-hidden="true">→</i><span class="mono">07 //</span>My Space</button></li>
       </ol>
       <button class="hx-all" id="hxAll" type="button" aria-pressed="false">View all projects</button>
     </nav>
-    <div class="hx-hint mono"><b id="hxNum">01</b> / 05 · Scroll, drag or click a card</div>
+    <div class="hx-hint mono"><b id="hxNum">01</b> / 07 · Scroll, drag or click a card</div>
     <div class="hx-detail" id="hxDetail" hidden>
       <button class="hx-close" id="hxClose" type="button" aria-label="Close project">×</button>
       <article class="xproj" data-i="0" hidden>
@@ -614,23 +622,65 @@ html.pp-on,html.pp-on body{overflow:hidden}
       <article class="xproj" data-i="4" hidden>
           <div class="pc-head mono"><span>Sheet A-05</span><span class="pill ok">Live</span></div>
           <h3>Micro Works Flows</h3>
-          <p class="sub">A simpler, n8n-style web app where you drag boxes together to automate tasks. Its first workflow summarizes your Gmail with AI and sends the digest to your phone.</p>
+          <p class="sub">An easier n8n-style web app where you describe an automation in plain English and AI builds it. It ships with ready-made templates like a Gmail digest sent to your phone.</p>
           <dl class="log">
             <dt>Goal</dt><dd>Automations anyone can build and understand, with no code and no jargon.</dd>
-            <dt>How</dt><dd>Drag steps onto a canvas, connect them, and change each one's settings in plain English. A ready-made Gmail digest template covers several inboxes.</dd>
-            <dt>Runs on</dt><dd>Vercel with a free database, checking for new mail every 15 minutes. Every run shows each step as green, grey or red.</dd>
+            <dt>How</dt><dd>Type what you want and the AI lays out the steps, or drag steps onto a canvas and set each one in plain English.</dd>
+            <dt>Runs on</dt><dd>Vercel with a free database. Every run shows each step as green, grey or red.</dd>
           </dl>
           <h4 class="mono">Features</h4>
           <ul class="feats">
-            <li><b>Drag-and-drop editor</b> with plain-English settings</li>
-            <li><b>Gmail digest template</b> that reads several inboxes at once</li>
-            <li><b>Free AI by default</b> (Google Gemini), with Groq, OpenRouter or Claude as options</li>
-            <li><b>Sends to</b> Discord, Telegram, WhatsApp, Slack, phone push, email and webhooks, several at once</li>
-            <li><b>Run history</b> showing what each step did</li>
+            <li><b>Describe it in plain English</b> and AI builds the workflow</li>
+            <li><b>9 ready-made templates,</b> including the Gmail digest</li>
+            <li><b>Webhook and schedule triggers,</b> branching, loops and retries</li>
+            <li><b>Free AI by default,</b> with a choice of providers</li>
+            <li><b>Sends to</b> Discord, Telegram, WhatsApp, Slack, push, email and webhooks</li>
           </ul>
           <h4 class="mono">Built with</h4>
-          <div class="chips"><span>Next.js</span><span>React Flow</span><span>Postgres (Neon)</span><span>Tailwind</span><span>Vercel</span><span>Gemini</span></div>
+          <div class="chips"><span>Next.js</span><span>React</span><span>TypeScript</span><span>Tailwind</span><span>React Flow</span><span>Postgres (Neon)</span><span>Vercel</span><span>Google Gemini</span></div>
           <div class="acts"><a class="btn mag solid" data-link="flows" href="#" target="_blank" rel="noopener">Visit website <span aria-hidden="true">↗</span></a></div>
+      </article>
+      <article class="xproj" data-i="5" hidden>
+          <div class="pc-head mono"><span>Sheet A-06</span><span class="pill">In progress</span></div>
+          <h3>PadLink</h3>
+          <p class="sub">An Android app that turns your phone into an Xbox-style controller for games on your laptop. A Windows receiver makes it show up as a real gamepad.</p>
+          <dl class="log">
+            <dt>Goal</dt><dd>Your Android phone as a real PC gamepad, with the laptop and monitor as the console.</dd>
+            <dt>How</dt><dd>A small Python receiver uses the ViGEm driver to create a virtual Xbox 360 controller, so games such as Rocket League see a normal gamepad with no game changes.</dd>
+            <dt>Link</dt><dd>Wi-Fi by QR code, or a USB cable when the Wi-Fi blocks local traffic. A Bluetooth mode is also built.</dd>
+          </dl>
+          <h4 class="mono">Features</h4>
+          <ul class="feats">
+            <li><b>Full Xbox-style layout</b> with analog sticks and triggers</li>
+            <li><b>Appears as a real Xbox 360 controller</b> on Windows</li>
+            <li><b>Connects by QR code</b> over Wi-Fi, or by USB cable</li>
+            <li><b>Rumble</b> sent back to the phone</li>
+            <li><b>Fast UDP input path</b> with automatic reconnect</li>
+          </ul>
+          <h4 class="mono">Built with</h4>
+          <div class="chips"><span>Kotlin (Android)</span><span>Python</span><span>aiohttp</span><span>ViGEmBus / vgamepad</span><span>WebSocket</span><span>UDP</span></div>
+          <div class="acts"><a class="btn mag solid plat-apk" data-link="padApk" href="#" target="_blank" rel="noopener">Download APK <span aria-hidden="true">↓</span></a></div>
+      </article>
+      <article class="xproj" data-i="6" hidden>
+          <div class="pc-head mono"><span>Sheet A-07</span><span class="pill">In progress</span></div>
+          <h3>My Space</h3>
+          <p class="sub">A personal operating system for student life, with an AI partner that can plan and edit it. It runs on laptop, web and Android.</p>
+          <dl class="log">
+            <dt>Goal</dt><dd>One private hub for college, health and habits, built around how my day actually works.</dd>
+            <dt>Decision</dt><dd>Seraphim, the AI partner, takes actions inside the app instead of only chatting. It uses free AI providers and can fall back to a local model on my laptop.</dd>
+            <dt>Ships as</dt><dd>A laptop and web app, plus a native Android app (not a website in a wrapper), kept in step by sync.</dd>
+          </dl>
+          <h4 class="mono">Features</h4>
+          <ul class="feats">
+            <li><b>AI assistant</b> that can take actions inside the app</li>
+            <li><b>Calendar</b> with drag-and-drop, repeating events and reminders</li>
+            <li><b>Attendance tracking</b> against a 75% requirement</li>
+            <li><b>Mail</b> from several inboxes collected on one notification page</li>
+            <li><b>Sync</b> between laptop and a native Android app</li>
+          </ul>
+          <h4 class="mono">Built with</h4>
+          <div class="chips"><span>JavaScript</span><span>HTML</span><span>CSS</span><span>Node.js</span><span>Kotlin</span><span>Jetpack Compose</span><span>Vercel</span><span>Upstash Redis</span><span>IMAP</span><span>Gemini</span><span>Groq</span><span>Ollama</span></div>
+          <div class="acts"><a class="btn mag solid plat-apk" data-link="spaceApk" href="#" target="_blank" rel="noopener">Download APK <span aria-hidden="true">↓</span></a></div>
       </article>
     </div>
   </div>
@@ -833,7 +883,7 @@ html.pp-on,html.pp-on body{overflow:hidden}
       <div class="fl-hero">
         <span class="mono">Automation, made plain</span>
         <h1>Micro Works Flows</h1>
-        <p>Drag boxes together to automate tasks. No code, and settings in plain English.</p>
+        <p>Describe an automation in plain English and AI builds it. Or drag the boxes together yourself.</p>
       </div>
       <div class="fl-read mono"><span id="flState">Not connected</span><b id="flCount">0 / 4</b></div>
     </div>
@@ -842,22 +892,101 @@ html.pp-on,html.pp-on body{overflow:hidden}
     <div class="pp-grid">
       <div>
         <span class="mono pp-eyebrow">How it works</span>
-        <h2>Gmail in, a short digest on your phone.</h2>
-        <p class="pp-lead">Micro Works Flows is a web app for building automations without code. You drag steps onto a canvas, connect them, and change each one's settings in plain English.</p>
-        <p class="pp-lead">It started from a simple need: read several Gmail inboxes, have an AI summarize the new emails, and get that summary as a notification. That workflow ships as a ready-made template.</p>
-        <p class="pp-lead">Summaries use a free AI by default (Google Gemini), and Groq, OpenRouter or Claude can be picked instead. Digests can go to Discord, Telegram, WhatsApp, Slack, phone push, email or a webhook, and one workflow can send to several at once.</p>
-        <p class="pp-lead">It runs on Vercel with a free database and checks for new mail every 15 minutes. Each run shows every step as green, grey or red, so it's easy to see what happened.</p>
+        <h2>Describe it, and it builds the flow.</h2>
+        <p class="pp-lead">Micro Works Flows is a web app for building automations without code. You drag steps onto a canvas, connect them, and set each one in plain English. Or you just type what you want and the AI lays out the steps for you.</p>
+        <p class="pp-lead">It began with a simple need: read several Gmail inboxes, have an AI summarize the new emails, and get that summary as a notification. That workflow is now one of nine ready-made templates, alongside a morning briefing, news digest, website-down alerts and more.</p>
+        <p class="pp-lead">Workflows can start from a schedule or a webhook, pull data from feeds, weather, calendars, Sheets or any API, branch with If/otherwise, loop over items, and retry on failure. A click-to-pick menu inserts data from earlier steps, and any single step can be tested safely.</p>
+        <p class="pp-lead">Summaries use a free AI by default (Google Gemini), with Groq, OpenRouter or Claude as options. Results can go to Discord, Telegram, WhatsApp, Slack, phone push, email or a webhook, several at once. It runs on Vercel with a free database, and every run shows each step as green, grey or red.</p>
         <div class="acts"><a class="btn mag solid" data-link="flows" href="#" target="_blank" rel="noopener">Visit website <span aria-hidden="true">↗</span></a></div>
       </div>
       <ul class="feats">
-        <li><b>Drag-and-drop editor</b> with plain-English settings</li>
-        <li><b>Gmail digest template</b> that reads several inboxes at once</li>
-        <li><b>Free AI by default,</b> with Groq, OpenRouter or Claude as options</li>
-        <li><b>Sends to</b> Discord, Telegram, WhatsApp, Slack, phone push, email and webhooks, several at once</li>
-        <li><b>Run history</b> showing what each step did</li>
+        <li><b>Describe it in plain English</b> and AI builds the workflow</li>
+        <li><b>9 ready-made templates,</b> including the Gmail digest</li>
+        <li><b>Webhook and schedule triggers,</b> branching, loops and retries</li>
+        <li><b>Free AI by default,</b> with a choice of providers</li>
+        <li><b>Sends to</b> Discord, Telegram, WhatsApp, Slack, push, email and webhooks</li>
       </ul>
     </div>
-    <div class="chips pp-chips"><span>Next.js</span><span>React Flow</span><span>Postgres (Neon)</span><span>Tailwind</span><span>Vercel</span><span>Gemini</span></div>
+    <div class="chips pp-chips"><span>Next.js</span><span>React</span><span>TypeScript</span><span>Tailwind</span><span>React Flow</span><span>Postgres (Neon)</span><span>Vercel</span><span>Google Gemini</span></div>
+    <button class="pp-back pp-back-end" type="button">← Back to work</button>
+  </section>
+</div>
+
+<div class="pp pp-pad" id="pp-padlink" data-slug="padlink" role="dialog" aria-modal="true" aria-label="PadLink" hidden>
+  <div class="pp-bar"><button class="pp-back" type="button">← Back to work</button><span class="mono">06 // PadLink</span></div>
+  <section class="pp-stage pl-stage" style="height:240vh">
+    <div class="pp-pin">
+      <canvas class="pp-canvas" id="plc" aria-hidden="true"></canvas>
+      <div class="fl-hero">
+        <span class="mono">Phone to PC</span>
+        <h1>PadLink</h1>
+        <p>Your Android phone as a real PC gamepad.</p>
+      </div>
+      <div class="fl-read mono"><span id="plState">Not paired</span><b id="plCount">– –</b></div>
+    </div>
+  </section>
+  <section class="pp-body wrap">
+    <div class="pp-grid">
+      <div>
+        <span class="mono pp-eyebrow">How it works</span>
+        <h2>The phone is the pad. The laptop is the console.</h2>
+        <p class="pp-lead">PadLink turns an Android phone into a full gamepad for PC games, with the laptop and monitor as the console. The phone app has an Xbox layout with sticks, triggers, buttons and rumble.</p>
+        <p class="pp-lead">On the laptop, a small Python receiver uses the ViGEm driver to create a virtual Xbox 360 controller. Games such as Rocket League see it as a normal gamepad, with no game changes needed.</p>
+        <p class="pp-lead">Phone and laptop connect over Wi-Fi by scanning a QR code, or over a USB cable when the Wi-Fi blocks local traffic. A Bluetooth mode is also built. Inputs travel as small 24-byte UDP frames for low lag, with a WebSocket fallback.</p>
+        <div class="acts"><a class="btn mag solid plat-apk" data-link="padApk" href="#" target="_blank" rel="noopener">Download APK <span aria-hidden="true">↓</span></a></div>
+        <p class="acts-note">In progress. The APK isn't public yet.</p>
+      </div>
+      <ul class="feats">
+        <li><b>Full Xbox-style layout</b> with analog sticks and triggers</li>
+        <li><b>Appears as a real Xbox 360 controller</b> on Windows</li>
+        <li><b>Connects by QR code</b> over Wi-Fi, or by USB cable</li>
+        <li><b>Rumble</b> sent back to the phone</li>
+        <li><b>Fast UDP input path</b> with automatic reconnect</li>
+      </ul>
+    </div>
+    <div class="chips pp-chips"><span>Kotlin (Android)</span><span>Python</span><span>aiohttp</span><span>ViGEmBus / vgamepad</span><span>WebSocket</span><span>UDP</span></div>
+    <button class="pp-back pp-back-end" type="button">← Back to work</button>
+  </section>
+</div>
+
+<div class="pp pp-sea pp-space" id="pp-my-space" data-slug="my-space" role="dialog" aria-modal="true" aria-label="My Space" hidden>
+  <div class="pp-bar"><button class="pp-back" type="button">← Back to work</button><span class="mono">07 // My Space</span></div>
+  <section class="pp-stage sp-stage" style="height:520vh">
+    <div class="pp-pin">
+      <canvas class="pp-canvas" id="spc" aria-hidden="true"></canvas>
+      <div class="ss-top">
+        <span class="ss-brand">My/Space</span>
+        <div class="ss-track" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b id="spMark"></b></div>
+        <span class="ss-num" id="spNum">01</span>
+      </div>
+      <div class="ss-chapters">
+        <div class="ss-ch on"><span class="mono">Chapter 01 · Plan</span><h2>One place, <em>one day.</em></h2><p>My timetable, deadlines, attendance, routines and mail all lived in different places. I wanted one system built around how my day actually works.</p></div>
+        <div class="ss-ch"><span class="mono">Chapter 02 · Seraphim</span><h2>A partner <em>that acts.</em></h2><p>Seraphim doesn't just chat. It can add events, update to-dos, track attendance and restyle the app. It uses free AI providers and can fall back to a local model on my laptop.</p></div>
+        <div class="ss-ch"><span class="mono">Chapter 03 · Calendar</span><h2>A calendar <em>I already know.</em></h2><p>Day, week and month views, drag to create or move, and a live line showing the current time. Classes, exams and tasks appear alongside my own events.</p></div>
+        <div class="ss-ch"><span class="mono">Chapter 04 · Mail</span><h2>Mail, <em>on one page.</em></h2><p>A read-only mail service collects new messages from several inboxes for summarising, and shows them on one notification page.</p></div>
+        <div class="ss-ch"><span class="mono">Chapter 05 · Sync</span><h2>Laptop and phone, <em>in step.</em></h2><p>Sync keeps laptop and phone together. The Android version is a native app, not a website in a wrapper.</p></div>
+      </div>
+      <div class="ss-foot mono"><span>Now</span><b id="spName">Plan</b></div>
+    </div>
+  </section>
+  <section class="pp-body wrap">
+    <div class="pp-grid">
+      <div>
+        <span class="mono pp-eyebrow">Status</span>
+        <h2>In progress, built around one student's day.</h2>
+        <p class="pp-lead">A personal operating system for student life, with an AI partner that can plan and edit it. It runs on laptop, web and Android.</p>
+        <div class="acts"><a class="btn mag solid plat-apk" data-link="spaceApk" href="#" target="_blank" rel="noopener">Download APK <span aria-hidden="true">↓</span></a></div>
+        <p class="acts-note">In progress. The APK isn't public yet.</p>
+      </div>
+      <ul class="feats">
+        <li><b>AI assistant</b> that can take actions inside the app</li>
+        <li><b>Calendar</b> with drag-and-drop, repeating events and reminders</li>
+        <li><b>Attendance tracking</b> against a 75% requirement</li>
+        <li><b>Mail</b> from several inboxes collected on one notification page</li>
+        <li><b>Sync</b> between laptop and a native Android app</li>
+      </ul>
+    </div>
+    <div class="chips pp-chips"><span>JavaScript</span><span>HTML</span><span>CSS</span><span>Node.js</span><span>Kotlin</span><span>Jetpack Compose</span><span>Vercel</span><span>Upstash Redis</span><span>IMAP</span><span>Gemini</span><span>Groq</span><span>Ollama</span></div>
     <button class="pp-back pp-back-end" type="button">← Back to work</button>
   </section>
 </div>
@@ -1035,7 +1164,7 @@ html.pp-on,html.pp-on body{overflow:hidden}
 <script>
 /* Project links. Fill in a URL here and its button goes live; an empty one shows "soon". */
 (function(){
-  var LINKS={mirinWeb:'https://mirin.onrender.com/',mirinApk:'',seaWeb:'https://seascroll.onrender.com/',seaApk:'',sync:'https://kzgerman5-prog.github.io/syncparty/',flows:'https://microworks-flows.vercel.app'};
+  var LINKS={mirinWeb:'https://mirin.onrender.com/',mirinApk:'',seaWeb:'https://seascroll.onrender.com/',seaApk:'',sync:'https://kzgerman5-prog.github.io/syncparty/',flows:'https://microworks-flows.vercel.app',padApk:'',spaceApk:''};
   var android=/android/i.test(navigator.userAgent);
   document.querySelectorAll('[data-link]').forEach(function(a){
     var u=LINKS[a.getAttribute('data-link')];
@@ -1261,15 +1390,27 @@ html.pp-on,html.pp-on body{overflow:hidden}
       x.strokeStyle='rgba(255,255,255,.5)';x.lineWidth=3;x.beginPath();x.moveTo(TW*.36,TH*.78);x.lineTo(TW*.97,TH*.78);x.stroke()},
     function(x){var cy=TH*.45;x.lineWidth=6;x.strokeStyle='rgba(255,255,255,.95)';x.beginPath();x.arc(TW*.58,cy,170,0,7);x.stroke();x.strokeStyle='rgba(255,255,255,.55)';x.beginPath();x.arc(TW*.74,cy,170,0,7);x.stroke();
       [1,-1].forEach(function(sg,k){x.strokeStyle=k?'rgba(255,255,255,.5)':'#fff';x.lineWidth=4;x.beginPath();for(var px=TW*.3;px<=TW;px+=6){var py=cy+Math.sin(px/48)*60*sg;px>TW*.3?x.lineTo(px,py):x.moveTo(px,py)}x.stroke()})},
-    /* Micro Works Flows: boxes joined by wires, a node graph in the n8n spirit but plain */
-    function(x){var N=[[.36,.20],[.56,.40],[.78,.17],[.78,.50]],bw=130,bh=70;
-      x.lineWidth=4;x.strokeStyle='rgba(255,255,255,.55)';x.setLineDash([2,12]);x.lineCap='round';
-      [[0,1],[1,2],[1,3]].forEach(function(e){var a=N[e[0]],b=N[e[1]],ax=a[0]*TW+bw,ay=a[1]*TH+bh/2,bx=b[0]*TW,by=b[1]*TH+bh/2;x.beginPath();x.moveTo(ax,ay);x.bezierCurveTo(ax+70,ay,bx-70,by,bx,by);x.stroke()});
+    /* Micro Works Flows: three boxes joined by wires */
+    function(x){var xs=[.36,.56,.76],bw=120,bh=84,Y=TH*.26;
+      x.lineWidth=4;x.strokeStyle='rgba(255,255,255,.6)';x.setLineDash([2,12]);x.lineCap='round';
+      for(var k=0;k<2;k++){x.beginPath();x.moveTo(xs[k]*TW+bw,Y+bh/2);x.lineTo(xs[k+1]*TW,Y+bh/2);x.stroke()}
       x.setLineDash([]);
-      N.forEach(function(n,k){var X=n[0]*TW,Y=n[1]*TH;x.fillStyle=k==1?'rgba(255,255,255,.2)':'rgba(255,255,255,.06)';x.strokeStyle='rgba(255,255,255,.95)';x.lineWidth=5;
-        x.beginPath();x.roundRect?x.roundRect(X,Y,bw,bh,14):x.rect(X,Y,bw,bh);x.fill();x.stroke();
-        x.fillStyle='#fff';[[X,Y+bh/2],[X+bw,Y+bh/2]].forEach(function(p,j){if(j===0&&k===0)return;if(j===1&&k>1)return;x.beginPath();x.arc(p[0],p[1],8,0,7);x.fill()});
-        x.fillRect(X+22,Y+24,k==1?64:42,6);x.globalAlpha=.5;x.fillRect(X+22,Y+40,28,6);x.globalAlpha=1})}
+      xs.forEach(function(f,k){var X=f*TW;x.fillStyle=k==1?'rgba(255,255,255,.2)':'rgba(255,255,255,.06)';x.strokeStyle='rgba(255,255,255,.95)';x.lineWidth=5;
+        x.beginPath();x.roundRect?x.roundRect(X,Y,bw,bh,16):x.rect(X,Y,bw,bh);x.fill();x.stroke();
+        x.fillStyle='#fff';if(k>0){x.beginPath();x.arc(X,Y+bh/2,8,0,7);x.fill()}if(k<2){x.beginPath();x.arc(X+bw,Y+bh/2,8,0,7);x.fill()}
+        x.fillRect(X+24,Y+28,k==1?60:40,7);x.globalAlpha=.5;x.fillRect(X+24,Y+46,28,7);x.globalAlpha=1})},
+    /* PadLink: an Xbox-style pad */
+    function(x){var X0=TW*.38,Y0=TH*.14;x.lineWidth=6;x.strokeStyle='rgba(255,255,255,.95)';x.fillStyle='rgba(255,255,255,.06)';
+      x.beginPath();x.roundRect?x.roundRect(X0,Y0,470,210,105):x.rect(X0,Y0,470,210);x.fill();x.stroke();
+      x.beginPath();x.arc(X0+130,Y0+82,38,0,7);x.stroke();x.fillStyle='#fff';x.beginPath();x.arc(X0+130,Y0+82,14,0,7);x.fill();
+      x.globalAlpha=.7;x.fillRect(X0+187,Y0+122,16,52);x.fillRect(X0+169,Y0+140,52,16);x.globalAlpha=1;
+      x.beginPath();x.arc(X0+290,Y0+148,34,0,7);x.stroke();x.beginPath();x.arc(X0+290,Y0+148,12,0,7);x.fill();
+      [[0,-30],[30,0],[0,30],[-30,0]].forEach(function(d,k){x.globalAlpha=k==1?1:.45;x.beginPath();x.arc(X0+370+d[0],Y0+82+d[1],12,0,7);x.fill()});x.globalAlpha=1;
+      x.lineWidth=4;x.strokeStyle='rgba(255,255,255,.55)';[1,2,3].forEach(function(r){x.beginPath();x.arc(X0+235,Y0-6,r*16,Math.PI*1.2,Math.PI*1.8);x.stroke()})},
+    /* My Space: a four-pointed star with a soft gradient */
+    function(x){function star(cx,cy,r,a){var g=x.createRadialGradient(cx,cy,0,cx,cy,r);g.addColorStop(0,'rgba(255,255,255,'+a+')');g.addColorStop(.45,'rgba(255,143,199,'+a+')');g.addColorStop(1,'rgba(255,143,199,'+a*.15+')');
+        x.save();x.shadowColor='rgba(255,143,199,.55)';x.shadowBlur=r*.5;x.fillStyle=g;x.beginPath();x.moveTo(cx,cy-r);x.quadraticCurveTo(cx,cy,cx+r,cy);x.quadraticCurveTo(cx,cy,cx,cy+r);x.quadraticCurveTo(cx,cy,cx-r,cy);x.quadraticCurveTo(cx,cy,cx,cy-r);x.closePath();x.fill();x.restore()}
+      star(TW*.64,TH*.30,170,1);star(TW*.40,TH*.44,48,.85);star(TW*.87,TH*.37,34,.8)}
   ];
   function cardData(a,i){return{n:('0'+(i+1)).slice(-2),title:a.querySelector('h3').textContent.trim(),sub:(a.querySelector('.sub')||{}).textContent||'',
     chips:[].slice.call(a.querySelectorAll('.chips span'),0,3).map(function(c){return c.textContent}).join('  ·  '),status:((a.querySelector('.pill')||{}).textContent||'').trim()}}
@@ -1434,7 +1575,7 @@ html.pp-on,html.pp-on body{overflow:hidden}
    ===================================================================== */
 (function(){
   var root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var SLUGS=['mirin','sea-scroll','btb','syncparty','micro-works-flows'];
+  var SLUGS=['mirin','sea-scroll','btb','syncparty','micro-works-flows','padlink','my-space'];
   function clamp(v){return v<0?0:v>1?1:v}
   function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
   function lerp(a,b,t){return a+(b-a)*t}
@@ -1620,7 +1761,94 @@ html.pp-on,html.pp-on body{overflow:hidden}
     return{size:size,frame:frame};
   }
 
-  var MAKERS={'mirin':mirin,'sea-scroll':sea,'btb':btb,'syncparty':sync,'micro-works-flows':flows},inst={},openSlug=null,raf=0,clock0=performance.now();
+  /* ---------------- PadLink: phone pairs with the laptop, then input frames stream across ---------------- */
+  function pad(page){
+    var cv=page.querySelector('#plc'),stage=page.querySelector('.pl-stage'),ctx=cv.getContext('2d'),st=page.querySelector('#plState'),ct=page.querySelector('#plCount');
+    var W=1,H=1,dpr=1,ink='#fff',dim='#888';
+    function size(){var b=cv.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);W=Math.max(1,b.width);H=Math.max(1,b.height);cv.width=W*dpr;cv.height=H*dpr;var cs=getComputedStyle(page);ink=cs.color;dim=cs.getPropertyValue('--dim')||'#888'}
+    function rr(X,Y,w,h,r){ctx.beginPath();if(ctx.roundRect)ctx.roundRect(X,Y,w,h,r);else ctx.rect(X,Y,w,h)}
+    function bz(u,a){var v=1-u;return[v*v*v*a[0]+3*v*v*u*a[2]+3*v*u*u*a[4]+u*u*u*a[6],v*v*v*a[1]+3*v*v*u*a[3]+3*v*u*u*a[5]+u*u*u*a[7]]}
+    function frame(t){
+      var p=stageP(page,stage),e=ease(clamp(p/.85)),tt=reduce?0:t,narrow=W<820,s=narrow?.6:1;
+      ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+      var pw=190*s,ph=96*s,px=narrow?W*.2:W*.28,py=H*.72,sw=(narrow?190:230)*s,sh=136*s,lx=narrow?W*.76:W*.72,ly=H*.8;
+      var f=clamp(e*1.7),stream=f>=1,on=clamp(e*6);
+      /* phone */
+      ctx.globalAlpha=.35+.65*on;ctx.strokeStyle=ink;ctx.fillStyle=ink;ctx.lineWidth=2.2;rr(px-pw/2,py-ph/2,pw,ph,14*s);ctx.stroke();
+      ctx.lineWidth=1.8;ctx.beginPath();ctx.arc(px-pw*.27,py-ph*.05,ph*.2,0,7);ctx.stroke();ctx.beginPath();ctx.arc(px-pw*.27,py-ph*.05,ph*.07,0,7);ctx.fill();
+      ctx.beginPath();ctx.arc(px+pw*.08,py+ph*.18,ph*.16,0,7);ctx.stroke();
+      var pulse=stream?.5+.5*Math.sin(tt*6):0;
+      [[0,-1],[1,0],[0,1],[-1,0]].forEach(function(d,k){ctx.globalAlpha=(.3+.65*on)*(k===1?.45+.55*pulse:.45);ctx.beginPath();ctx.arc(px+pw*.3+d[0]*ph*.17,py-ph*.05+d[1]*ph*.17,ph*.06,0,7);ctx.fill()});
+      ctx.globalAlpha=1;
+      /* laptop */
+      ctx.strokeStyle=stream?ink:dim;ctx.lineWidth=2.2;rr(lx-sw/2,ly-sh,sw,sh,10*s);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(lx-sw*.62,ly+10*s);ctx.lineTo(lx+sw*.62,ly+10*s);ctx.stroke();
+      ctx.font='500 '+(narrow?9:12)+'px "IBM Plex Mono",monospace';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=stream?ink:dim;ctx.fillText(stream?(narrow?'Xbox 360 pad':'Xbox 360 pad · connected'):(narrow?'No pad':'No controller'),lx,ly-sh/2);
+      /* wire */
+      var ax=px+pw/2+6,ay=py,bx=lx-sw/2-6,by=ly-sh*.5,A=[ax,ay,ax+(bx-ax)*.4,ay-90*s,ax+(bx-ax)*.6,by-90*s,bx,by];
+      ctx.strokeStyle=dim;ctx.lineWidth=1.6;ctx.setLineDash([3,8]);ctx.beginPath();for(var k=0;k<=40;k++){var q=bz(k/40,A);k?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])}ctx.stroke();ctx.setLineDash([]);
+      if(f>0){ctx.strokeStyle=ink;ctx.lineWidth=2.4;ctx.beginPath();for(var j=0;j<=40*Math.min(1,f);j++){var r=bz(j/40,A);j?ctx.lineTo(r[0],r[1]):ctx.moveTo(r[0],r[1])}ctx.stroke()}
+      if(stream){ctx.fillStyle=ink;for(var i=0;i<5;i++){var u=(tt*.55+i/5)%1,c=bz(u,A);ctx.beginPath();ctx.arc(c[0],c[1],3.6*s+.6,0,7);ctx.fill()}
+        var u2=1-((tt*.4+.2)%1),c2=bz(u2,A);ctx.globalAlpha=.4;ctx.beginPath();ctx.arc(c2[0],c2[1],2.6,0,7);ctx.fill();ctx.globalAlpha=1}
+      st.textContent=stream?'Streaming · 24-byte frames':(f>.01?'Pairing':'Not paired');ct.textContent=stream?'24 B':'– –';
+    }
+    return{size:size,frame:frame};
+  }
+
+  /* ---------------- My Space: chaptered dot story in pink ---------------- */
+  function space(page){
+    var cv=page.querySelector('#spc'),stage=page.querySelector('.sp-stage'),ctx=cv.getContext('2d');
+    var chs=[].slice.call(page.querySelectorAll('.ss-ch')),mark=page.querySelector('#spMark'),num=page.querySelector('#spNum'),nm=page.querySelector('#spName');
+    var NAMES=['Plan','Seraphim','Calendar','Mail','Sync'];
+    var N=innerWidth<820?1800:3200,DW=480,DH=300,W=1,H=1,dpr=1,PINK='#FF8FC7';
+    var jit=new Float32Array(N);for(var i=0;i<N;i++)jit[i]=Math.random();
+    function sample(draw){
+      var oc=document.createElement('canvas');oc.width=DW;oc.height=DH;var x=oc.getContext('2d');x.fillStyle='#fff';x.strokeStyle='#fff';x.lineCap='round';x.lineJoin='round';draw(x);
+      var d=x.getImageData(0,0,DW,DH).data,pts=[];for(var y=0;y<DH;y+=2)for(var xx=0;xx<DW;xx+=2)if(d[(y*DW+xx)*4+3]>120)pts.push(xx,y);
+      var o=new Float32Array(N*2),n=pts.length/2;
+      for(var k=0;k<N;k++){var j=(Math.random()*n|0)*2;o[k*2]=pts[j]+(Math.random()-.5)*2;o[k*2+1]=pts[j+1]+(Math.random()-.5)*2}
+      return{p:o};
+    }
+    function rr(x,X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()}
+    function star(x,cx,cy,r){x.beginPath();x.moveTo(cx,cy-r);x.quadraticCurveTo(cx,cy,cx+r,cy);x.quadraticCurveTo(cx,cy,cx,cy+r);x.quadraticCurveTo(cx,cy,cx-r,cy);x.quadraticCurveTo(cx,cy,cx,cy-r);x.closePath();x.fill()}
+    var S=[];
+    /* Plan: a week timetable of blocks */
+    S.push(sample(function(x){var cols=[[[40,46],[110,60],[190,40]],[[50,70],[140,44],[200,50]],[[40,40],[100,54],[176,74]],[[56,60],[132,50],[204,42]],[[40,54],[112,40],[170,64]]];
+      cols.forEach(function(c,k){c.forEach(function(b){rr(x,64+k*70,b[0]+14,58,b[1],6);x.fill()})})}));
+    /* Seraphim: a four-pointed star with two small ones */
+    S.push(sample(function(x){star(x,240,150,128);star(x,100,70,28);star(x,396,224,34)}));
+    /* Calendar: a week grid, events and a "now" line */
+    S.push(sample(function(x){x.lineWidth=7;x.strokeRect(70,46,340,214);x.lineWidth=4;x.beginPath();x.moveTo(70,88);x.lineTo(410,88);for(var c=1;c<7;c++){x.moveTo(70+c*340/7,46);x.lineTo(70+c*340/7,260)}x.stroke();
+      x.fillRect(122,112,38,52);x.fillRect(220,128,38,72);x.fillRect(318,106,38,44);x.fillRect(172,196,38,44);x.lineWidth=7;x.beginPath();x.moveTo(70,178);x.lineTo(410,178);x.stroke();x.beginPath();x.arc(70,178,12,0,7);x.fill()}));
+    /* Mail: an envelope with a badge */
+    S.push(sample(function(x){x.lineWidth=11;x.strokeRect(105,76,270,170);x.beginPath();x.moveTo(105,76);x.lineTo(240,172);x.lineTo(375,76);x.stroke();x.beginPath();x.arc(375,76,28,0,7);x.fill()}));
+    /* Sync: laptop and phone with two arrows */
+    S.push(sample(function(x){x.lineWidth=10;rr(x,76,66,200,126,10);x.stroke();x.beginPath();x.moveTo(52,208);x.lineTo(300,208);x.stroke();rr(x,350,98,66,112,12);x.stroke();
+      x.lineWidth=8;x.beginPath();x.arc(313,150,16,3.7,6.1);x.stroke();x.beginPath();x.arc(313,150,16,.55,2.95);x.stroke()}));
+    var K=S.length;
+    function size(){var b=cv.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);W=Math.max(1,b.width);H=Math.max(1,b.height);cv.width=W*dpr;cv.height=H*dpr}
+    var lastCh=-1;
+    function frame(t){
+      var p=stageP(page,stage),c=p*(K-1),i=Math.min(K-2,Math.floor(c)),f=c-i,m=reduce?(f>.5?1:0):clamp((f-.45)/.55),ch=Math.round(c);
+      var A=S[i],B=S[i+1],narrow=W<820,sc=narrow?Math.min(W/DW*.92,H/DH*.5):Math.min(W/DW*.62,H/DH*.95),ox=narrow?(W-DW*sc)/2:W*.36,oy=narrow?H*.42:(H-DH*sc)/2+H*.04;
+      ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);ctx.fillStyle=PINK;
+      var pulse=ch===1&&!reduce?1+.05*Math.sin(t*2):1;
+      for(var k=0;k<N;k++){
+        var mm=reduce?m:ease(clamp(m*1.35-jit[k]*.35)),ax=A.p[k*2],ay=A.p[k*2+1],bx=B.p[k*2],by=B.p[k*2+1];
+        var x=ax+(bx-ax)*mm,y=ay+(by-ay)*mm;
+        if(mm>0&&mm<1&&!reduce){var sw=Math.sin(mm*Math.PI);x+=Math.sin(jit[k]*20+t)*18*sw;y+=Math.cos(jit[k]*17+t)*14*sw}
+        if(pulse!==1){x=240+(x-240)*pulse;y=150+(y-150)*pulse}
+        var alpha=.55+.4*jit[k];if(ch===1&&!reduce)alpha*=.75+.25*Math.sin(t*3+jit[k]*30);
+        ctx.globalAlpha=alpha;ctx.fillRect(ox+x*sc,oy+y*sc,1.6,1.6);
+      }
+      ctx.globalAlpha=1;
+      if(ch!==lastCh){lastCh=ch;chs.forEach(function(e,j){e.classList.toggle('on',j===ch)});num.textContent='0'+(ch+1);nm.textContent=NAMES[ch]}
+      mark.style.left=(p*100)+'%';
+    }
+    return{size:size,frame:frame};
+  }
+
+  var MAKERS={'mirin':mirin,'sea-scroll':sea,'btb':btb,'syncparty':sync,'micro-works-flows':flows,'padlink':pad,'my-space':space},inst={},openSlug=null,raf=0,clock0=performance.now();
   function loop(){if(!openSlug)return;var x=inst[openSlug];if(x)x.frame((performance.now()-clock0)/1000);raf=requestAnimationFrame(loop)}
   function pageEl(slug){return document.getElementById('pp-'+slug)}
   function open(slug,push){
