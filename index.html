@@ -190,7 +190,7 @@ footer{padding-bottom:max(40px,env(safe-area-inset-bottom,0px))}
 
 
 /* ---- Spinal-cord helix carousel (projects) ---- */
-.hx{position:relative;height:440vh;padding-block:0;background:#050508}
+.hx{position:relative;height:550vh;padding-block:0;background:#050508}
 .hx-pin{position:sticky;top:calc(env(safe-area-inset-top,0px) + 64px);height:calc(100svh - 64px - env(safe-area-inset-top,0px));overflow:hidden}
 #hxc{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
 #hxc.hov{cursor:pointer}
@@ -398,6 +398,13 @@ html.pp-on,html.pp-on body{overflow:hidden}
 .sy-read{position:absolute;right:max(24px,5vw);bottom:36px;text-align:right;color:var(--dim)}
 .sy-read b{text-transform:none;display:block;font-family:var(--display);font-size:52px;color:var(--ink);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 @media (max-width:820px){.sy-hero{top:13%;left:20px;right:20px}.sy-read b{font-size:36px}}
+.fl-hero{position:absolute;left:max(24px,6vw);top:13%;max-width:560px;pointer-events:none}
+.fl-hero .mono{color:var(--dim)}
+.fl-hero h1{font-family:var(--display);font-weight:800;font-size:clamp(48px,8vw,112px);line-height:.92;letter-spacing:-.05em;margin:12px 0 14px}
+.fl-hero p{color:var(--mute);font-size:18px}
+.fl-read{position:absolute;right:max(24px,5vw);bottom:36px;text-align:right;color:var(--dim)}
+.fl-read b{text-transform:none;display:block;font-family:var(--display);font-size:52px;color:var(--ink);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+@media (max-width:820px){.fl-hero{top:13%;left:20px;right:20px}.fl-read b{font-size:36px}}
 
 @media (prefers-reduced-motion:reduce){#site,.pp{transition:none}}
 
@@ -467,7 +474,7 @@ html.pp-on,html.pp-on body{overflow:hidden}
       <div><small>Studying</small>B.Tech ME</div>
       <div><small>Minor</small>CSE</div>
       <div><small>Based in</small>Vellore, IN</div>
-      <div><small>Projects</small>8 built</div>
+      <div><small>Projects</small>9 built</div>
     </div>
   </div>
 </div>
@@ -501,7 +508,7 @@ html.pp-on,html.pp-on body{overflow:hidden}
       <button class="hx-burger" id="hxBurger" type="button" aria-label="Toggle project index" aria-expanded="true"><span></span><span></span><span></span></button>
       <div class="hx-pill2"><a href="#work">Work</a><span aria-hidden="true"></span><a href="#contact">Contact</a></div>
     </div>
-    <div class="hx-title"><span class="mono">Built at VIT · 4 projects</span></div>
+    <div class="hx-title"><span class="mono">Built at VIT · 5 projects</span></div>
     <nav class="hx-index" id="hxIndex" aria-label="Project index">
       <p class="hx-q mono">What are you looking for?</p>
       <ol>
@@ -509,10 +516,11 @@ html.pp-on,html.pp-on body{overflow:hidden}
           <li><button type="button" data-i="1"><i aria-hidden="true">→</i><span class="mono">02 //</span>Sea Scroll</button></li>
           <li><button type="button" data-i="2"><i aria-hidden="true">→</i><span class="mono">03 //</span>Becoming the Best</button></li>
           <li><button type="button" data-i="3"><i aria-hidden="true">→</i><span class="mono">04 //</span>Syncparty</button></li>
+          <li><button type="button" data-i="4"><i aria-hidden="true">→</i><span class="mono">05 //</span>Micro Works Flows</button></li>
       </ol>
       <button class="hx-all" id="hxAll" type="button" aria-pressed="false">View all projects</button>
     </nav>
-    <div class="hx-hint mono"><b id="hxNum">01</b> / 04 · Scroll, drag or click a card</div>
+    <div class="hx-hint mono"><b id="hxNum">01</b> / 05 · Scroll, drag or click a card</div>
     <div class="hx-detail" id="hxDetail" hidden>
       <button class="hx-close" id="hxClose" type="button" aria-label="Close project">×</button>
       <article class="xproj" data-i="0" hidden>
@@ -602,6 +610,27 @@ html.pp-on,html.pp-on body{overflow:hidden}
           <h4 class="mono">Built with</h4>
           <div class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>YouTube embed</span><span>GitHub Pages</span></div>
           <div class="acts"><a class="btn mag solid" data-link="sync" href="#" target="_blank" rel="noopener">Open Syncparty <span aria-hidden="true">↗</span></a></div>
+      </article>
+      <article class="xproj" data-i="4" hidden>
+          <div class="pc-head mono"><span>Sheet A-05</span><span class="pill ok">Live</span></div>
+          <h3>Micro Works Flows</h3>
+          <p class="sub">A simpler, n8n-style web app where you drag boxes together to automate tasks. Its first workflow summarizes your Gmail with AI and sends the digest to your phone.</p>
+          <dl class="log">
+            <dt>Goal</dt><dd>Automations anyone can build and understand, with no code and no jargon.</dd>
+            <dt>How</dt><dd>Drag steps onto a canvas, connect them, and change each one's settings in plain English. A ready-made Gmail digest template covers several inboxes.</dd>
+            <dt>Runs on</dt><dd>Vercel with a free database, checking for new mail every 15 minutes. Every run shows each step as green, grey or red.</dd>
+          </dl>
+          <h4 class="mono">Features</h4>
+          <ul class="feats">
+            <li><b>Drag-and-drop editor</b> with plain-English settings</li>
+            <li><b>Gmail digest template</b> that reads several inboxes at once</li>
+            <li><b>Free AI by default</b> (Google Gemini), with Groq, OpenRouter or Claude as options</li>
+            <li><b>Sends to</b> Discord, Telegram, WhatsApp, Slack, phone push, email and webhooks, several at once</li>
+            <li><b>Run history</b> showing what each step did</li>
+          </ul>
+          <h4 class="mono">Built with</h4>
+          <div class="chips"><span>Next.js</span><span>React Flow</span><span>Postgres (Neon)</span><span>Tailwind</span><span>Vercel</span><span>Gemini</span></div>
+          <div class="acts"><a class="btn mag solid" data-link="flows" href="#" target="_blank" rel="noopener">Visit website <span aria-hidden="true">↗</span></a></div>
       </article>
     </div>
   </div>
@@ -796,6 +825,43 @@ html.pp-on,html.pp-on body{overflow:hidden}
   </section>
 </div>
 
+<div class="pp pp-flows" id="pp-micro-works-flows" data-slug="micro-works-flows" role="dialog" aria-modal="true" aria-label="Micro Works Flows" hidden>
+  <div class="pp-bar"><button class="pp-back" type="button">← Back to work</button><span class="mono">05 // Micro Works Flows</span></div>
+  <section class="pp-stage fl-stage" style="height:240vh">
+    <div class="pp-pin">
+      <canvas class="pp-canvas" id="flc" aria-hidden="true"></canvas>
+      <div class="fl-hero">
+        <span class="mono">Automation, made plain</span>
+        <h1>Micro Works Flows</h1>
+        <p>Drag boxes together to automate tasks. No code, and settings in plain English.</p>
+      </div>
+      <div class="fl-read mono"><span id="flState">Not connected</span><b id="flCount">0 / 4</b></div>
+    </div>
+  </section>
+  <section class="pp-body wrap">
+    <div class="pp-grid">
+      <div>
+        <span class="mono pp-eyebrow">How it works</span>
+        <h2>Gmail in, a short digest on your phone.</h2>
+        <p class="pp-lead">Micro Works Flows is a web app for building automations without code. You drag steps onto a canvas, connect them, and change each one's settings in plain English.</p>
+        <p class="pp-lead">It started from a simple need: read several Gmail inboxes, have an AI summarize the new emails, and get that summary as a notification. That workflow ships as a ready-made template.</p>
+        <p class="pp-lead">Summaries use a free AI by default (Google Gemini), and Groq, OpenRouter or Claude can be picked instead. Digests can go to Discord, Telegram, WhatsApp, Slack, phone push, email or a webhook, and one workflow can send to several at once.</p>
+        <p class="pp-lead">It runs on Vercel with a free database and checks for new mail every 15 minutes. Each run shows every step as green, grey or red, so it's easy to see what happened.</p>
+        <div class="acts"><a class="btn mag solid" data-link="flows" href="#" target="_blank" rel="noopener">Visit website <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <ul class="feats">
+        <li><b>Drag-and-drop editor</b> with plain-English settings</li>
+        <li><b>Gmail digest template</b> that reads several inboxes at once</li>
+        <li><b>Free AI by default,</b> with Groq, OpenRouter or Claude as options</li>
+        <li><b>Sends to</b> Discord, Telegram, WhatsApp, Slack, phone push, email and webhooks, several at once</li>
+        <li><b>Run history</b> showing what each step did</li>
+      </ul>
+    </div>
+    <div class="chips pp-chips"><span>Next.js</span><span>React Flow</span><span>Postgres (Neon)</span><span>Tailwind</span><span>Vercel</span><span>Gemini</span></div>
+    <button class="pp-back pp-back-end" type="button">← Back to work</button>
+  </section>
+</div>
+
 
 <script>
 (function(){
@@ -969,7 +1035,7 @@ html.pp-on,html.pp-on body{overflow:hidden}
 <script>
 /* Project links. Fill in a URL here and its button goes live; an empty one shows "soon". */
 (function(){
-  var LINKS={mirinWeb:'https://mirin.onrender.com/',mirinApk:'',seaWeb:'https://seascroll.onrender.com/',seaApk:'',sync:'https://kzgerman5-prog.github.io/syncparty/'};
+  var LINKS={mirinWeb:'https://mirin.onrender.com/',mirinApk:'',seaWeb:'https://seascroll.onrender.com/',seaApk:'',sync:'https://kzgerman5-prog.github.io/syncparty/',flows:'https://microworks-flows.vercel.app'};
   var android=/android/i.test(navigator.userAgent);
   document.querySelectorAll('[data-link]').forEach(function(a){
     var u=LINKS[a.getAttribute('data-link')];
@@ -1194,7 +1260,16 @@ html.pp-on,html.pp-on body{overflow:hidden}
     function(x){var hs=[300,240,190,270];hs.forEach(function(h,k){var px=TW*.4+k*132,base=TH*.78;x.fillStyle=k==1?'rgba(255,255,255,.22)':'rgba(255,255,255,.06)';x.fillRect(px,base-h,96,h);x.strokeStyle='rgba(255,255,255,.95)';x.lineWidth=5;x.strokeRect(px,base-h,96,h)});
       x.strokeStyle='rgba(255,255,255,.5)';x.lineWidth=3;x.beginPath();x.moveTo(TW*.36,TH*.78);x.lineTo(TW*.97,TH*.78);x.stroke()},
     function(x){var cy=TH*.45;x.lineWidth=6;x.strokeStyle='rgba(255,255,255,.95)';x.beginPath();x.arc(TW*.58,cy,170,0,7);x.stroke();x.strokeStyle='rgba(255,255,255,.55)';x.beginPath();x.arc(TW*.74,cy,170,0,7);x.stroke();
-      [1,-1].forEach(function(sg,k){x.strokeStyle=k?'rgba(255,255,255,.5)':'#fff';x.lineWidth=4;x.beginPath();for(var px=TW*.3;px<=TW;px+=6){var py=cy+Math.sin(px/48)*60*sg;px>TW*.3?x.lineTo(px,py):x.moveTo(px,py)}x.stroke()})}
+      [1,-1].forEach(function(sg,k){x.strokeStyle=k?'rgba(255,255,255,.5)':'#fff';x.lineWidth=4;x.beginPath();for(var px=TW*.3;px<=TW;px+=6){var py=cy+Math.sin(px/48)*60*sg;px>TW*.3?x.lineTo(px,py):x.moveTo(px,py)}x.stroke()})},
+    /* Micro Works Flows: boxes joined by wires, a node graph in the n8n spirit but plain */
+    function(x){var N=[[.36,.20],[.56,.40],[.78,.17],[.78,.50]],bw=130,bh=70;
+      x.lineWidth=4;x.strokeStyle='rgba(255,255,255,.55)';x.setLineDash([2,12]);x.lineCap='round';
+      [[0,1],[1,2],[1,3]].forEach(function(e){var a=N[e[0]],b=N[e[1]],ax=a[0]*TW+bw,ay=a[1]*TH+bh/2,bx=b[0]*TW,by=b[1]*TH+bh/2;x.beginPath();x.moveTo(ax,ay);x.bezierCurveTo(ax+70,ay,bx-70,by,bx,by);x.stroke()});
+      x.setLineDash([]);
+      N.forEach(function(n,k){var X=n[0]*TW,Y=n[1]*TH;x.fillStyle=k==1?'rgba(255,255,255,.2)':'rgba(255,255,255,.06)';x.strokeStyle='rgba(255,255,255,.95)';x.lineWidth=5;
+        x.beginPath();x.roundRect?x.roundRect(X,Y,bw,bh,14):x.rect(X,Y,bw,bh);x.fill();x.stroke();
+        x.fillStyle='#fff';[[X,Y+bh/2],[X+bw,Y+bh/2]].forEach(function(p,j){if(j===0&&k===0)return;if(j===1&&k>1)return;x.beginPath();x.arc(p[0],p[1],8,0,7);x.fill()});
+        x.fillRect(X+22,Y+24,k==1?64:42,6);x.globalAlpha=.5;x.fillRect(X+22,Y+40,28,6);x.globalAlpha=1})}
   ];
   function cardData(a,i){return{n:('0'+(i+1)).slice(-2),title:a.querySelector('h3').textContent.trim(),sub:(a.querySelector('.sub')||{}).textContent||'',
     chips:[].slice.call(a.querySelectorAll('.chips span'),0,3).map(function(c){return c.textContent}).join('  ·  '),status:((a.querySelector('.pill')||{}).textContent||'').trim()}}
@@ -1359,7 +1434,7 @@ html.pp-on,html.pp-on body{overflow:hidden}
    ===================================================================== */
 (function(){
   var root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var SLUGS=['mirin','sea-scroll','btb','syncparty'];
+  var SLUGS=['mirin','sea-scroll','btb','syncparty','micro-works-flows'];
   function clamp(v){return v<0?0:v>1?1:v}
   function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
   function lerp(a,b,t){return a+(b-a)*t}
@@ -1519,7 +1594,33 @@ html.pp-on,html.pp-on body{overflow:hidden}
     return{size:size,frame:frame};
   }
 
-  var MAKERS={'mirin':mirin,'sea-scroll':sea,'btb':btb,'syncparty':sync},inst={},openSlug=null,raf=0,clock0=performance.now();
+  /* ---------------- Micro Works Flows: boxes connect and a packet runs the chain ---------------- */
+  function flows(page){
+    var cv=page.querySelector('#flc'),stage=page.querySelector('.fl-stage'),ctx=cv.getContext('2d'),st=page.querySelector('#flState'),ct=page.querySelector('#flCount');
+    var W=1,H=1,dpr=1,ink='#fff',dim='#888',NAMES=['Gmail','AI summary','Digest','Phone'];
+    function size(){var b=cv.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);W=Math.max(1,b.width);H=Math.max(1,b.height);cv.width=W*dpr;cv.height=H*dpr;var cs=getComputedStyle(page);ink=cs.color;dim=cs.getPropertyValue('--dim')||'#888'}
+    function box(X,Y,w,h,r){ctx.beginPath();if(ctx.roundRect)ctx.roundRect(X,Y,w,h,r);else ctx.rect(X,Y,w,h)}
+    function frame(t){
+      var p=stageP(page,stage),e=ease(clamp(p/.85)),tt=reduce?0:t,narrow=W<820;
+      ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+      var bw=narrow?Math.min(76,W*.19):Math.min(150,W*.12),bh=narrow?52:68,gap=narrow?(W-32-bw*4)/3:Math.min(120,(W*.84-bw*4)/3),total=bw*4+gap*3,x0=narrow?16:(W-total)/2,y0=H*(narrow?.7:.7);
+      var pts=[];for(var i=0;i<4;i++)pts.push([x0+i*(bw+gap),y0+(i%2?bh*.9:0)*(narrow?.5:1)]);
+      var done=0;ctx.font='500 '+(narrow?10:12)+'px "IBM Plex Mono",monospace';ctx.textBaseline='middle';ctx.textAlign='center';
+      for(var s=0;s<3;s++){
+        var f=clamp(e*3-s),a=pts[s],b=pts[s+1],ax=a[0]+bw,ay=a[1]+bh/2,bx=b[0],by=b[1]+bh/2,mx=(ax+bx)/2;
+        ctx.strokeStyle=dim;ctx.lineWidth=1.6;ctx.setLineDash([3,8]);ctx.beginPath();ctx.moveTo(ax,ay);ctx.bezierCurveTo(mx,ay,mx,by,bx,by);ctx.stroke();ctx.setLineDash([]);
+        if(f>0){ctx.strokeStyle=ink;ctx.lineWidth=2.2;ctx.beginPath();for(var k=0;k<=40*f;k++){var u=k/40,v=1-u,X=v*v*v*ax+3*v*v*u*mx+3*v*u*u*mx+u*u*u*bx,Y=v*v*v*ay+3*v*v*u*ay+3*v*u*u*by+u*u*u*by;k?ctx.lineTo(X,Y):ctx.moveTo(X,Y)}ctx.stroke()}
+        if(f>=1){done=s+1;var u2=(tt*.6+s*.33)%1,v2=1-u2;ctx.fillStyle=ink;ctx.beginPath();ctx.arc(v2*v2*v2*ax+3*v2*v2*u2*mx+3*v2*u2*u2*mx+u2*u2*u2*bx,v2*v2*v2*ay+3*v2*v2*u2*ay+3*v2*u2*u2*by+u2*u2*u2*by,4,0,7);ctx.fill()}
+      }
+      for(var n=0;n<4;n++){var on=n<=done&&(n===0||e>0.001),q=pts[n];
+        box(q[0],q[1],bw,bh,12);ctx.fillStyle=on?ink:'transparent';ctx.globalAlpha=on?.12:1;ctx.fill();ctx.globalAlpha=1;ctx.strokeStyle=on?ink:dim;ctx.lineWidth=on?2.2:1.4;ctx.stroke();
+        ctx.fillStyle=on?ink:dim;ctx.fillText(NAMES[n],q[0]+bw/2,q[1]+bh/2)}
+      var n2=Math.min(4,done+1);ct.textContent=(e>0.001?n2:0)+' / 4';st.textContent=done>=3?'Running':(e>0.001?'Connecting':'Not connected');
+    }
+    return{size:size,frame:frame};
+  }
+
+  var MAKERS={'mirin':mirin,'sea-scroll':sea,'btb':btb,'syncparty':sync,'micro-works-flows':flows},inst={},openSlug=null,raf=0,clock0=performance.now();
   function loop(){if(!openSlug)return;var x=inst[openSlug];if(x)x.frame((performance.now()-clock0)/1000);raf=requestAnimationFrame(loop)}
   function pageEl(slug){return document.getElementById('pp-'+slug)}
   function open(slug,push){
