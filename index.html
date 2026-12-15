@@ -190,7 +190,7 @@ footer{padding-bottom:max(40px,env(safe-area-inset-bottom,0px))}
 
 
 /* ---- Spinal-cord helix carousel (projects) ---- */
-.hx{position:relative;height:780vh;padding-block:0;background:#050508}
+.hx{position:relative;height:1230vh;padding-block:0;background:#050508}
 .hx-pin{position:sticky;top:calc(env(safe-area-inset-top,0px) + 64px);height:calc(100svh - 64px - env(safe-area-inset-top,0px));overflow:hidden}
 #hxc{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
 #hxc.hov{cursor:pointer}
@@ -255,6 +255,7 @@ footer{padding-bottom:max(40px,env(safe-area-inset-bottom,0px))}
   .hx-title{top:76px}
   .hx-hint{display:none}
   .hx-index{bottom:16px}
+  .hx-index li button{min-height:33px;font-size:13px}
   .hx-detail{left:12px;right:12px;width:auto;top:auto;bottom:12px;max-height:72%;padding:24px 20px;animation-name:hxUp}
   @keyframes hxUp{from{transform:translateY(40px)}to{transform:none}}
 }
@@ -406,6 +407,11 @@ html.pp-on,html.pp-on body{overflow:hidden}
 .fl-read b{text-transform:none;display:block;font-family:var(--display);font-size:52px;color:var(--ink);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 @media (max-width:820px){.fl-hero{top:13%;left:20px;right:20px}.fl-read b{font-size:36px}}
 /* My Space: Sea Scroll's chapter layout in a pink accent */
+.pp-acc .ss-ch h2 em{color:var(--acc)}
+.pp-acc .ss-track b{border-color:var(--acc)}
+.pp-acc .pp-eyebrow{color:var(--acc)}
+.pp-acc .fl-read b{color:var(--acc)}
+.pp-acc .btn.solid{background:var(--acc);border-color:var(--acc);color:#09090b}
 .pp-space{--acc:#FF8FC7}
 .pp-space .ss-ch h2 em{color:var(--acc)}
 .pp-space .ss-track b{border-color:var(--acc)}
@@ -480,7 +486,7 @@ html.pp-on,html.pp-on body{overflow:hidden}
       <div><small>Studying</small>B.Tech ME</div>
       <div><small>Minor</small>CSE</div>
       <div><small>Based in</small>Vellore, IN</div>
-      <div><small>Projects</small>11 built</div>
+      <div><small>Projects</small>15 built</div>
     </div>
   </div>
 </div>
@@ -514,7 +520,7 @@ html.pp-on,html.pp-on body{overflow:hidden}
       <button class="hx-burger" id="hxBurger" type="button" aria-label="Toggle project index" aria-expanded="true"><span></span><span></span><span></span></button>
       <div class="hx-pill2"><a href="#work">Work</a><span aria-hidden="true"></span><a href="#contact">Contact</a></div>
     </div>
-    <div class="hx-title"><span class="mono">Built at VIT · 7 projects</span></div>
+    <div class="hx-title"><span class="mono">Built at VIT · 11 projects</span></div>
     <nav class="hx-index" id="hxIndex" aria-label="Project index">
       <p class="hx-q mono">What are you looking for?</p>
       <ol>
@@ -525,10 +531,14 @@ html.pp-on,html.pp-on body{overflow:hidden}
           <li><button type="button" data-i="4"><i aria-hidden="true">→</i><span class="mono">05 //</span>Micro Works Flows</button></li>
           <li><button type="button" data-i="5"><i aria-hidden="true">→</i><span class="mono">06 //</span>PadLink</button></li>
           <li><button type="button" data-i="6"><i aria-hidden="true">→</i><span class="mono">07 //</span>My Space</button></li>
+          <li><button type="button" data-i="7"><i aria-hidden="true">→</i><span class="mono">08 //</span>Studio editor</button></li>
+          <li><button type="button" data-i="8"><i aria-hidden="true">→</i><span class="mono">09 //</span>Texterbox</button></li>
+          <li><button type="button" data-i="9"><i aria-hidden="true">→</i><span class="mono">10 //</span>Seraphim</button></li>
+          <li><button type="button" data-i="10"><i aria-hidden="true">→</i><span class="mono">11 //</span>Tapstorm</button></li>
       </ol>
       <button class="hx-all" id="hxAll" type="button" aria-pressed="false">View all projects</button>
     </nav>
-    <div class="hx-hint mono"><b id="hxNum">01</b> / 07 · Scroll, drag or click a card</div>
+    <div class="hx-hint mono"><b id="hxNum">01</b> / 11 · Scroll, drag or click a card</div>
     <div class="hx-detail" id="hxDetail" hidden>
       <button class="hx-close" id="hxClose" type="button" aria-label="Close project">×</button>
       <article class="xproj" data-i="0" hidden>
@@ -681,6 +691,90 @@ html.pp-on,html.pp-on body{overflow:hidden}
           <h4 class="mono">Built with</h4>
           <div class="chips"><span>JavaScript</span><span>HTML</span><span>CSS</span><span>Node.js</span><span>Kotlin</span><span>Jetpack Compose</span><span>Vercel</span><span>Upstash Redis</span><span>IMAP</span><span>Gemini</span><span>Groq</span><span>Ollama</span></div>
           <div class="acts"><a class="btn mag solid plat-apk" data-link="spaceApk" href="#" target="_blank" rel="noopener">Download APK <span aria-hidden="true">↓</span></a></div>
+      </article>
+      <article class="xproj" data-i="7" hidden>
+          <div class="pc-head mono"><span>Sheet A-08</span><span class="pill">In progress</span></div>
+          <h3>Studio editor</h3>
+          <p class="sub">A multi-track video editor that runs in a browser tab. Media and projects stay in Google Drive, and heavy jobs run in Colab.</p>
+          <dl class="log">
+            <dt>Goal</dt><dd>Make short-form videos without filling up my laptop.</dd>
+            <dt>How</dt><dd>A desktop-style timeline in the browser, GPU effects through WebGL, and heavy jobs sent to a Colab notebook through a Drive queue.</dd>
+            <dt>Export</dt><dd>Frame by frame with WebCodecs, writing the MP4 itself.</dd>
+          </dl>
+          <h4 class="mono">Features</h4>
+          <ul class="feats">
+            <li><b>Multi-track timeline</b> with keyframes, markers and speed curves</li>
+            <li><b>GPU colour grading</b> with curves, wheels and LUTs</li>
+            <li><b>Automatic captions,</b> with SRT import and export</li>
+            <li><b>Silence cutting,</b> beat markers and motion tracking</li>
+            <li><b>Frame-by-frame MP4 export</b> in the browser</li>
+          </ul>
+          <h4 class="mono">Built with</h4>
+          <div class="chips"><span>JavaScript</span><span>HTML/CSS</span><span>WebGL</span><span>Web Audio</span><span>WebCodecs</span><span>Python</span><span>Google Colab</span><span>Google Drive</span><span>Claude</span></div>
+
+      </article>
+      <article class="xproj" data-i="8" hidden>
+          <div class="pc-head mono"><span>Sheet A-09</span><span class="pill ok">Live</span></div>
+          <h3>Texterbox</h3>
+          <p class="sub">An invite-only, end-to-end encrypted messenger for family and friends. Chats, files and calls in a green-on-black terminal.</p>
+          <dl class="log">
+            <dt>Goal</dt><dd>A private messenger for small groups, with no phone numbers or email addresses.</dd>
+            <dt>How</dt><dd>Messages and files are encrypted on your device. The server only handles scrambled text and deletes each message once delivered.</dd>
+            <dt>Runs on</dt><dd>Cloudflare's free plan, and installs to the home screen from the browser.</dd>
+          </dl>
+          <h4 class="mono">Features</h4>
+          <ul class="feats">
+            <li><b>End-to-end encrypted</b> 1:1 chats and group rooms</li>
+            <li><b>Peer-to-peer voice and video calls</b> (1:1)</li>
+            <li><b>Encrypted file sharing</b> up to 25 MB, deleted from the server after 7 days</li>
+            <li><b>Invite-only accounts</b> with safety-number verification</li>
+            <li><b>Push notifications</b> that never include message text</li>
+          </ul>
+          <h4 class="mono">Built with</h4>
+          <div class="chips"><span>JavaScript</span><span>HTML</span><span>CSS</span><span>Web Crypto API</span><span>WebRTC</span><span>Web Push</span><span>Cloudflare Workers and Durable Objects</span><span>Node.js</span><span>Java (Android wrapper)</span></div>
+          <div class="acts"><a class="btn mag solid plat-web" data-link="texter" href="#" target="_blank" rel="noopener">Open Texterbox <span aria-hidden="true">↗</span></a><a class="btn mag plat-apk" data-link="texterApk" href="#" target="_blank" rel="noopener">Download APK <span aria-hidden="true">↓</span></a></div>
+      </article>
+      <article class="xproj" data-i="9" hidden>
+          <div class="pc-head mono"><span>Sheet A-10</span><span class="pill">In progress</span></div>
+          <h3>Seraphim</h3>
+          <p class="sub">An AI companion with an old Android tablet for a body. She has a face, listens for her name, uses apps by herself, and learns from how I rate her work.</p>
+          <dl class="log">
+            <dt>Goal</dt><dd>An assistant that lives somewhere, instead of waiting inside a chat box.</dd>
+            <dt>How</dt><dd>Her face is the tablet's home screen. She reads the screen, then taps, types and scrolls through apps the way a person would.</dd>
+            <dt>Learning</dt><dd>Lessons are notes she reads back before she answers. The AI models themselves aren't retrained.</dd>
+          </dl>
+          <h4 class="mono">Features</h4>
+          <ul class="feats">
+            <li><b>A living face</b> that listens, thinks, speaks, smiles and sleeps, with hands-free voice</li>
+            <li><b>Uses the tablet's apps by herself:</b> reads the screen, taps, types and scrolls, but never types into password fields</li>
+            <li><b>Learns</b> from three-colour ratings, her own mistakes and what she reads</li>
+            <li><b>Has her own free time:</b> browses on a little TV above her face, reads the news and reflects at night</li>
+            <li><b>Keeps talking offline</b> with a small AI model stored on the tablet</li>
+          </ul>
+          <h4 class="mono">Built with</h4>
+          <div class="chips"><span>Kotlin</span><span>Jetpack Compose</span><span>Android Accessibility Service</span><span>Speech recognition and text-to-speech</span><span>MediaPipe LLM</span><span>Qwen2.5 0.5B (offline)</span><span>Gemini</span><span>Groq</span><span>NVIDIA NIM</span></div>
+          <div class="acts"><a class="btn mag solid plat-apk" data-link="seraApk" href="#" target="_blank" rel="noopener">Download APK <span aria-hidden="true">↓</span></a></div>
+      </article>
+      <article class="xproj" data-i="10" hidden>
+          <div class="pc-head mono"><span>Sheet A-11</span><span class="pill">In progress</span></div>
+          <h3>Tapstorm</h3>
+          <p class="sub">A touch-first rhythm game where you hit circles, hold sliders and battle friends 1v1, set in a neon wireframe city. Every song is original and synthesized live in the game, and you can turn your own music into a level.</p>
+          <dl class="log">
+            <dt>Goal</dt><dd>What osu! would feel like if it were designed for a phone from the first tap.</dd>
+            <dt>How</dt><dd>A "ghost key" in the corner brings back two-handed play, and mods push the score multiplier further.</dd>
+            <dt>Ships as</dt><dd>A browser game and a native Android app, with Capacitor, Firebase and GitHub Actions.</dd>
+          </dl>
+          <h4 class="mono">Features</h4>
+          <ul class="feats">
+            <li><b>osu!-style circles, sliders</b> and approach rings, plus a "ghost key" for two-handed play on mobile</li>
+            <li><b>1v1 battles:</b> online quick match, friend rooms, CPU rivals and split-screen on one phone</li>
+            <li><b>Add your own song:</b> automatic BPM detection builds a level you can publish and get likes on</li>
+            <li><b>14 original live-synthesized tracks,</b> mods, XP, daily streaks, missions and a cosmetics shop</li>
+            <li><b>Neon wireframe city</b> visuals with 11 note skins and 5 unlockable rides</li>
+          </ul>
+          <h4 class="mono">Built with</h4>
+          <div class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Canvas 2D</span><span>Web Audio API</span><span>Capacitor 8</span><span>Android (Java, Gradle)</span><span>Firebase</span><span>GitHub Actions</span><span>Playwright</span></div>
+          <div class="acts"><a class="btn mag solid plat-apk" data-link="tapApk" href="#" target="_blank" rel="noopener">Download APK <span aria-hidden="true">↓</span></a></div>
       </article>
     </div>
   </div>
@@ -991,6 +1085,170 @@ html.pp-on,html.pp-on body{overflow:hidden}
   </section>
 </div>
 
+<div class="pp pp-sea pp-acc" id="pp-studio-editor" data-slug="studio-editor" style="--acc:#22d3ee" role="dialog" aria-modal="true" aria-label="Studio editor" hidden>
+  <div class="pp-bar"><button class="pp-back" type="button">← Back to work</button><span class="mono">08 // Studio editor</span></div>
+  <section class="pp-stage ed-stage" style="height:520vh">
+    <div class="pp-pin">
+      <canvas class="pp-canvas" id="edc" aria-hidden="true"></canvas>
+      <div class="ss-top">
+        <span class="ss-brand">Studio/editor</span>
+        <div class="ss-track" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b id="edMark"></b></div>
+        <span class="ss-num" id="edNum">01</span>
+      </div>
+      <div class="ss-chapters">
+        <div class="ss-ch on"><span class="mono">Chapter 01 · Browser</span><h2>A full editor, <em>in a tab.</em></h2><p>Studio editor is a video editor I built to make short-form videos without filling up my laptop. It opens in a browser tab, and the media, projects and exports are stored in Google Drive.</p></div>
+        <div class="ss-ch"><span class="mono">Chapter 02 · Timeline</span><h2>A timeline like <em>a desktop editor.</em></h2><p>Multiple tracks, splitting, ripple delete, keyframes, markers, magnet snapping and undo.</p></div>
+        <div class="ss-ch"><span class="mono">Chapter 03 · Colour</span><h2>Colour grading <em>on the GPU.</em></h2><p>Effects and colour grading run on the GPU through WebGL, with curves, colour wheels and LUT support.</p></div>
+        <div class="ss-ch"><span class="mono">Chapter 04 · Colab</span><h2>Heavy jobs go <em>to Colab.</em></h2><p>The editor puts a job file in a Drive queue, and a Google Colab notebook picks it up. This covers captions, background removal, stabilising, denoising, upscaling, slow motion and more.</p></div>
+        <div class="ss-ch"><span class="mono">Chapter 05 · Export</span><h2>Every frame, <em>nothing dropped.</em></h2><p>For the final video, the editor renders frame by frame with WebCodecs and writes the MP4 itself, so the best-quality export doesn't drop frames the way a live recording can.</p></div>
+      </div>
+      <div class="ss-foot mono"><span>Now</span><b id="edName">Browser</b></div>
+    </div>
+  </section>
+  <section class="pp-body wrap">
+    <div class="pp-grid">
+      <div>
+        <span class="mono pp-eyebrow">Status</span>
+        <h2>In progress, and not public yet.</h2>
+        <p class="pp-lead">A multi-track video editor that runs in a browser tab. Media and projects stay in Google Drive, and heavy jobs run in Colab.</p>
+
+        <p class="acts-note">In progress. It isn't public yet.</p>
+      </div>
+      <ul class="feats">
+        <li><b>Multi-track timeline</b> with keyframes, markers and speed curves</li>
+        <li><b>GPU colour grading</b> with curves, wheels and LUTs</li>
+        <li><b>Automatic captions,</b> with SRT import and export</li>
+        <li><b>Silence cutting,</b> beat markers and motion tracking</li>
+        <li><b>Frame-by-frame MP4 export</b> in the browser</li>
+      </ul>
+    </div>
+    <div class="chips pp-chips"><span>JavaScript</span><span>HTML/CSS</span><span>WebGL</span><span>Web Audio</span><span>WebCodecs</span><span>Python</span><span>Google Colab</span><span>Google Drive</span><span>Claude</span></div>
+    <button class="pp-back pp-back-end" type="button">← Back to work</button>
+  </section>
+</div>
+
+<div class="pp pp-acc" id="pp-texterbox" data-slug="texterbox" style="--acc:#7CFC8A" role="dialog" aria-modal="true" aria-label="Texterbox" hidden>
+  <div class="pp-bar"><button class="pp-back" type="button">← Back to work</button><span class="mono">09 // Texterbox</span></div>
+  <section class="pp-stage tx-stage" style="height:240vh">
+    <div class="pp-pin">
+      <canvas class="pp-canvas" id="txc" aria-hidden="true"></canvas>
+      <div class="fl-hero">
+        <span class="mono">Private messenger</span>
+        <h1>Texterbox</h1>
+        <p>Invite-only, end-to-end encrypted, and it looks like a terminal.</p>
+      </div>
+      <div class="fl-read mono"><span id="txState">Waiting</span><b id="txCount">0 / 3</b></div>
+    </div>
+  </section>
+  <section class="pp-body wrap">
+    <div class="pp-grid">
+      <div>
+        <span class="mono pp-eyebrow">How it works</span>
+        <h2>The device sees words. The server sees noise.</h2>
+        <p class="pp-lead">Texterbox is a private messenger for small groups of up to about 50 people. There are no phone numbers or email addresses: you open an invite link, pick a username, and you're in.</p>
+        <p class="pp-lead">Messages and files are encrypted on your device before they are sent. The server only handles scrambled text, and deletes each message once it's delivered. Private keys are created on your device and never leave it, and a 60-digit safety number lets two people check they're really talking to each other.</p>
+        <p class="pp-lead">It looks like a terminal, a style picked from seven early prototypes. You can type commands like /call and /verify or tap buttons instead, and a guided tour helps new people get started.</p>
+        <p class="pp-lead">It runs on Cloudflare's free plan and installs to the home screen from the browser. The encryption uses standard building blocks but hasn't been independently audited. Forward secrecy, which protects old messages if a key is stolen, is the next planned upgrade.</p>
+
+        <div class="acts"><a class="btn mag solid plat-web" data-link="texter" href="#" target="_blank" rel="noopener">Open Texterbox <span aria-hidden="true">↗</span></a><a class="btn mag plat-apk" data-link="texterApk" href="#" target="_blank" rel="noopener">Download APK <span aria-hidden="true">↓</span></a></div>
+        <p class="acts-note">Invite-only, so visitors will see the sign-up screen.</p>
+      </div>
+      <ul class="feats">
+        <li><b>End-to-end encrypted</b> 1:1 chats and group rooms</li>
+        <li><b>Peer-to-peer voice and video calls</b> (1:1)</li>
+        <li><b>Encrypted file sharing</b> up to 25 MB, deleted from the server after 7 days</li>
+        <li><b>Invite-only accounts</b> with safety-number verification</li>
+        <li><b>Push notifications</b> that never include message text</li>
+      </ul>
+    </div>
+    <div class="chips pp-chips"><span>JavaScript</span><span>HTML</span><span>CSS</span><span>Web Crypto API</span><span>WebRTC</span><span>Web Push</span><span>Cloudflare Workers and Durable Objects</span><span>Node.js</span><span>Java (Android wrapper)</span></div>
+    <button class="pp-back pp-back-end" type="button">← Back to work</button>
+  </section>
+</div>
+
+<div class="pp pp-sea pp-acc" id="pp-seraphim" data-slug="seraphim" style="--acc:#C4B5FD" role="dialog" aria-modal="true" aria-label="Seraphim" hidden>
+  <div class="pp-bar"><button class="pp-back" type="button">← Back to work</button><span class="mono">10 // Seraphim</span></div>
+  <section class="pp-stage sr-stage" style="height:520vh">
+    <div class="pp-pin">
+      <canvas class="pp-canvas" id="src" aria-hidden="true"></canvas>
+      <div class="ss-top">
+        <span class="ss-brand">Sera/phim</span>
+        <div class="ss-track" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b id="srMark"></b></div>
+        <span class="ss-num" id="srNum">01</span>
+      </div>
+      <div class="ss-chapters">
+        <div class="ss-ch on"><span class="mono">Chapter 01 · Home</span><h2>She lives <em>in a tablet.</em></h2><p>Most AI assistants wait inside a chat box. I wanted one that lives somewhere, so I gave Seraphim an old Samsung tablet. Her face is the home screen, and it's what the tablet boots into. Say her name and she answers out loud.</p></div>
+        <div class="ss-ch"><span class="mono">Chapter 02 · Hands</span><h2>She can <em>do things.</em></h2><p>She reads what's on the screen, then taps, types and scrolls through apps the way a person would. She can also work inside My Space, my student planner: in Discuss mode she only thinks things through with me, in Editor mode she makes changes, and in Self mode she does all of it and works on herself too.</p></div>
+        <div class="ss-ch"><span class="mono">Chapter 03 · Growth</span><h2>She grows <em>like a person.</em></h2><p>I rate her work red, blue or green. Good ratings raise her "dopamine", and a green one makes her smile. She writes down lessons from her mistakes, keeps step lists for things that worked, reads the news in her free time, and looks back over her day at night.</p></div>
+        <div class="ss-ch"><span class="mono">Chapter 04 · Mind</span><h2>A public side, <em>kept apart.</em></h2><p>Her public side is a separate mind. Anything she writes herself on social media comes from a part of her that is never given my planner, our chats or her journal.</p></div>
+        <div class="ss-ch"><span class="mono">Chapter 05 · Offline</span><h2>Free models, <em>and an offline one.</em></h2><p>She runs on free AI models and switches between them when one hits its limit. If the internet drops, a small model on the tablet keeps her talking. Her lessons are notes she reads back before she answers; the AI models themselves aren't retrained.</p></div>
+      </div>
+      <div class="ss-foot mono"><span>Now</span><b id="srName">Home</b></div>
+    </div>
+  </section>
+  <section class="pp-body wrap">
+    <div class="pp-grid">
+      <div>
+        <span class="mono pp-eyebrow">Status</span>
+        <h2>In progress. An AI with a body.</h2>
+        <p class="pp-lead">An AI companion with an old Android tablet for a body. She has a face, listens for her name, uses apps by herself, and learns from how I rate her work.</p>
+
+        <div class="acts"><a class="btn mag solid plat-apk" data-link="seraApk" href="#" target="_blank" rel="noopener">Download APK <span aria-hidden="true">↓</span></a></div>
+        <p class="acts-note">In progress. The APK isn't public yet.</p>
+      </div>
+      <ul class="feats">
+        <li><b>A living face</b> that listens, thinks, speaks, smiles and sleeps, with hands-free voice</li>
+        <li><b>Uses the tablet's apps by herself:</b> reads the screen, taps, types and scrolls, but never types into password fields</li>
+        <li><b>Learns</b> from three-colour ratings, her own mistakes and what she reads</li>
+        <li><b>Has her own free time:</b> browses on a little TV above her face, reads the news and reflects at night</li>
+        <li><b>Keeps talking offline</b> with a small AI model stored on the tablet</li>
+      </ul>
+    </div>
+    <div class="chips pp-chips"><span>Kotlin</span><span>Jetpack Compose</span><span>Android Accessibility Service</span><span>Speech recognition and text-to-speech</span><span>MediaPipe LLM</span><span>Qwen2.5 0.5B (offline)</span><span>Gemini</span><span>Groq</span><span>NVIDIA NIM</span></div>
+    <button class="pp-back pp-back-end" type="button">← Back to work</button>
+  </section>
+</div>
+
+<div class="pp pp-acc" id="pp-tapstorm" data-slug="tapstorm" style="--acc:#ff3d8b" role="dialog" aria-modal="true" aria-label="Tapstorm" hidden>
+  <div class="pp-bar"><button class="pp-back" type="button">← Back to work</button><span class="mono">11 // Tapstorm</span></div>
+  <section class="pp-stage ts-stage" style="height:240vh">
+    <div class="pp-pin">
+      <canvas class="pp-canvas" id="tsc" aria-hidden="true"></canvas>
+      <div class="fl-hero">
+        <span class="mono">Rhythm game</span>
+        <h1>Tapstorm</h1>
+        <p>A neon osu!-style rhythm game built for phones.</p>
+      </div>
+      <div class="fl-read mono"><span id="tsState">Get ready</span><b id="tsCount">0x</b></div>
+    </div>
+  </section>
+  <section class="pp-body wrap">
+    <div class="pp-grid">
+      <div>
+        <span class="mono pp-eyebrow">How it plays</span>
+        <h2>osu!, designed for a phone from the first tap.</h2>
+        <p class="pp-lead">Tapstorm started as a simple question: what would osu! feel like if it were designed for a phone from the first tap? The result is a fast, touch-only rhythm game where circles appear in time with the music. You tap them as their shrinking ring closes, and you trace sliders with your finger.</p>
+        <p class="pp-lead">Playing with only a thumb felt too easy, so I added a "ghost key". It's a button in the corner that you press to hit notes while your other finger aims, which brings back the two-hand skill of playing on a PC. Mods like Hidden, Hard Rock and Double Time let good players push their score multiplier further.</p>
+        <p class="pp-lead">All 14 songs are original tracks in phonk, house, trap and drum-and-bass. The game synthesizes them live with the Web Audio API, so it ships no audio files. Players can also add their own songs: the game detects the BPM and beats, builds a playable level at three difficulties, and lets them publish it for others to play and like.</p>
+        <p class="pp-lead">There's a full progression loop around the gameplay, with XP, levels, coins, daily streaks, missions and a shop of note skins and cars. There are also four ways to play against someone else: CPU rivals, local split-screen 1v1, online quick match and friend rooms. The whole look is a neon wireframe city drawn in 3D with only 2D lines, inspired by Opera GX.</p>
+        <p class="pp-lead">It runs in the browser and as a native Android app. Capacitor wraps the app, Firebase powers the online features, and GitHub Actions builds the APK and tests it on an Android emulator.</p>
+
+        <div class="acts"><a class="btn mag solid plat-apk" data-link="tapApk" href="#" target="_blank" rel="noopener">Download APK <span aria-hidden="true">↓</span></a></div>
+        <p class="acts-note">In progress. The APK isn't public yet.</p>
+      </div>
+      <ul class="feats">
+        <li><b>osu!-style circles, sliders</b> and approach rings, plus a "ghost key" for two-handed play on mobile</li>
+        <li><b>1v1 battles:</b> online quick match, friend rooms, CPU rivals and split-screen on one phone</li>
+        <li><b>Add your own song:</b> automatic BPM detection builds a level you can publish and get likes on</li>
+        <li><b>14 original live-synthesized tracks,</b> mods, XP, daily streaks, missions and a cosmetics shop</li>
+        <li><b>Neon wireframe city</b> visuals with 11 note skins and 5 unlockable rides</li>
+      </ul>
+    </div>
+    <div class="chips pp-chips"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Canvas 2D</span><span>Web Audio API</span><span>Capacitor 8</span><span>Android (Java, Gradle)</span><span>Firebase</span><span>GitHub Actions</span><span>Playwright</span></div>
+    <button class="pp-back pp-back-end" type="button">← Back to work</button>
+  </section>
+</div>
+
 
 <script>
 (function(){
@@ -1164,7 +1422,7 @@ html.pp-on,html.pp-on body{overflow:hidden}
 <script>
 /* Project links. Fill in a URL here and its button goes live; an empty one shows "soon". */
 (function(){
-  var LINKS={mirinWeb:'https://mirin.onrender.com/',mirinApk:'',seaWeb:'https://seascroll.onrender.com/',seaApk:'',sync:'https://kzgerman5-prog.github.io/syncparty/',flows:'https://microworks-flows.vercel.app',padApk:'',spaceApk:''};
+  var LINKS={mirinWeb:'https://mirin.onrender.com/',mirinApk:'',seaWeb:'https://seascroll.onrender.com/',seaApk:'',sync:'https://kzgerman5-prog.github.io/syncparty/',flows:'https://microworks-flows.vercel.app',padApk:'',spaceApk:'',texter:'https://texterbox.texterbox-worker.workers.dev',texterApk:'',seraApk:'',tapApk:''};
   var android=/android/i.test(navigator.userAgent);
   document.querySelectorAll('[data-link]').forEach(function(a){
     var u=LINKS[a.getAttribute('data-link')];
@@ -1410,7 +1668,27 @@ html.pp-on,html.pp-on body{overflow:hidden}
     /* My Space: a four-pointed star with a soft gradient */
     function(x){function star(cx,cy,r,a){var g=x.createRadialGradient(cx,cy,0,cx,cy,r);g.addColorStop(0,'rgba(255,255,255,'+a+')');g.addColorStop(.45,'rgba(255,143,199,'+a+')');g.addColorStop(1,'rgba(255,143,199,'+a*.15+')');
         x.save();x.shadowColor='rgba(255,143,199,.55)';x.shadowBlur=r*.5;x.fillStyle=g;x.beginPath();x.moveTo(cx,cy-r);x.quadraticCurveTo(cx,cy,cx+r,cy);x.quadraticCurveTo(cx,cy,cx,cy+r);x.quadraticCurveTo(cx,cy,cx-r,cy);x.quadraticCurveTo(cx,cy,cx,cy-r);x.closePath();x.fill();x.restore()}
-      star(TW*.64,TH*.30,170,1);star(TW*.40,TH*.44,48,.85);star(TW*.87,TH*.37,34,.8)}
+      star(TW*.64,TH*.30,170,1);star(TW*.40,TH*.44,48,.85);star(TW*.87,TH*.37,34,.8)},
+    /* Studio editor: preview, timeline tracks and a playhead */
+    function(x){var X=TW*.36,Y=TH*.12,C='#22d3ee';x.lineWidth=5;x.strokeStyle='rgba(255,255,255,.95)';x.fillStyle='rgba(255,255,255,.06)';
+      x.beginPath();x.roundRect?x.roundRect(X,Y,420,150,12):x.rect(X,Y,420,150);x.fill();x.stroke();
+      x.fillStyle=C;x.beginPath();x.moveTo(X+190,Y+46);x.lineTo(X+190,Y+104);x.lineTo(X+240,Y+75);x.closePath();x.fill();
+      x.fillStyle='rgba(255,255,255,.75)';x.fillRect(X,Y+176,210,16);x.fillRect(X+70,Y+202,270,16);x.fillRect(X,Y+228,150,16);
+      x.fillStyle=C;x.fillRect(X+230,Y+176,90,16);x.fillRect(X+168,Y+160,5,100)},
+    /* Texterbox: a green prompt in a terminal frame */
+    function(x){var X=TW*.5,Y=TH*.2,G='#7CFC8A';x.lineWidth=4;x.strokeStyle='rgba(255,255,255,.35)';x.beginPath();x.roundRect?x.roundRect(X-70,Y-48,330,232,16):x.rect(X-70,Y-48,330,232);x.stroke();
+      x.save();x.shadowColor=G;x.shadowBlur=26;x.strokeStyle=G;x.fillStyle=G;x.lineWidth=16;x.lineCap='round';x.lineJoin='round';
+      x.beginPath();x.moveTo(X,Y+4);x.lineTo(X+70,Y+58);x.lineTo(X,Y+112);x.stroke();x.fillRect(X+104,Y+112,92,16);x.restore()},
+    /* Seraphim: two tall lavender eyes with a soft glow */
+    function(x){var cx=TW*.64,cy=TH*.29,L='#C4B5FD',g=x.createRadialGradient(cx,cy,0,cx,cy,230);g.addColorStop(0,'rgba(196,181,253,.38)');g.addColorStop(1,'rgba(196,181,253,0)');x.fillStyle=g;x.fillRect(cx-240,cy-200,480,400);
+      x.save();x.shadowColor=L;x.shadowBlur=44;x.fillStyle=L;[cx-100,cx+38].forEach(function(ex){x.beginPath();x.roundRect?x.roundRect(ex,cy-72,62,144,31):x.rect(ex,cy-72,62,144);x.fill()});x.restore()},
+    /* Tapstorm: a neon ring, a cyan note with a gold bolt, over a pink perspective grid */
+    function(x){var cx=TW*.64,cy=TH*.28,PK='#ff3d8b';x.strokeStyle=PK;x.lineWidth=2;x.globalAlpha=.4;
+      for(var i=-6;i<=6;i++){x.beginPath();x.moveTo(cx+i*28,cy+40);x.lineTo(cx+i*120,cy+140);x.stroke()}
+      [40,56,80,112].forEach(function(d){x.beginPath();x.moveTo(cx-380,cy+d);x.lineTo(cx+380,cy+d);x.stroke()});x.globalAlpha=1;
+      x.save();x.shadowColor=PK;x.shadowBlur=32;x.lineWidth=11;x.beginPath();x.arc(cx,cy,86,0,7);x.stroke();x.restore();
+      x.fillStyle='#22d3ee';x.beginPath();x.arc(cx,cy,40,0,7);x.fill();
+      x.fillStyle='#fbbf24';x.beginPath();x.moveTo(cx+6,cy-42);x.lineTo(cx-16,cy+4);x.lineTo(cx+2,cy+4);x.lineTo(cx-8,cy+42);x.lineTo(cx+20,cy-8);x.lineTo(cx+3,cy-8);x.closePath();x.fill()}
   ];
   function cardData(a,i){return{n:('0'+(i+1)).slice(-2),title:a.querySelector('h3').textContent.trim(),sub:(a.querySelector('.sub')||{}).textContent||'',
     chips:[].slice.call(a.querySelectorAll('.chips span'),0,3).map(function(c){return c.textContent}).join('  ·  '),status:((a.querySelector('.pill')||{}).textContent||'').trim()}}
@@ -1575,7 +1853,7 @@ html.pp-on,html.pp-on body{overflow:hidden}
    ===================================================================== */
 (function(){
   var root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var SLUGS=['mirin','sea-scroll','btb','syncparty','micro-works-flows','padlink','my-space'];
+  var SLUGS=['mirin','sea-scroll','btb','syncparty','micro-works-flows','padlink','my-space','studio-editor','texterbox','seraphim','tapstorm'];
   function clamp(v){return v<0?0:v>1?1:v}
   function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
   function lerp(a,b,t){return a+(b-a)*t}
@@ -1795,12 +2073,68 @@ html.pp-on,html.pp-on body{overflow:hidden}
     return{size:size,frame:frame};
   }
 
-  /* ---------------- My Space: chaptered dot story in pink ---------------- */
-  function space(page){
-    var cv=page.querySelector('#spc'),stage=page.querySelector('.sp-stage'),ctx=cv.getContext('2d');
-    var chs=[].slice.call(page.querySelectorAll('.ss-ch')),mark=page.querySelector('#spMark'),num=page.querySelector('#spNum'),nm=page.querySelector('#spName');
-    var NAMES=['Plan','Seraphim','Calendar','Mail','Sync'];
-    var N=innerWidth<820?1800:3200,DW=480,DH=300,W=1,H=1,dpr=1,PINK='#FF8FC7';
+  /* ---------------- Chaptered dot stories (My Space, Studio editor, Seraphim) ---------------- */
+  function rrx(x,X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()}
+  function starx(x,cx,cy,r){x.beginPath();x.moveTo(cx,cy-r);x.quadraticCurveTo(cx,cy,cx+r,cy);x.quadraticCurveTo(cx,cy,cx,cy+r);x.quadraticCurveTo(cx,cy,cx-r,cy);x.quadraticCurveTo(cx,cy,cx,cy-r);x.closePath();x.fill()}
+  var SHAPES={
+    sp:[
+      /* Plan: a week timetable of blocks */
+      function(x){var cols=[[[40,46],[110,60],[190,40]],[[50,70],[140,44],[200,50]],[[40,40],[100,54],[176,74]],[[56,60],[132,50],[204,42]],[[40,54],[112,40],[170,64]]];
+        cols.forEach(function(c,k){c.forEach(function(b){rrx(x,64+k*70,b[0]+14,58,b[1],6);x.fill()})})},
+      /* Seraphim: a four-pointed star with two small ones */
+      function(x){starx(x,240,150,128);starx(x,100,70,28);starx(x,396,224,34)},
+      /* Calendar: a week grid, events and a "now" line */
+      function(x){x.lineWidth=7;x.strokeRect(70,46,340,214);x.lineWidth=4;x.beginPath();x.moveTo(70,88);x.lineTo(410,88);for(var c=1;c<7;c++){x.moveTo(70+c*340/7,46);x.lineTo(70+c*340/7,260)}x.stroke();
+        x.fillRect(122,112,38,52);x.fillRect(220,128,38,72);x.fillRect(318,106,38,44);x.fillRect(172,196,38,44);x.lineWidth=7;x.beginPath();x.moveTo(70,178);x.lineTo(410,178);x.stroke();x.beginPath();x.arc(70,178,12,0,7);x.fill()},
+      /* Mail: an envelope with a badge */
+      function(x){x.lineWidth=11;x.strokeRect(105,76,270,170);x.beginPath();x.moveTo(105,76);x.lineTo(240,172);x.lineTo(375,76);x.stroke();x.beginPath();x.arc(375,76,28,0,7);x.fill()},
+      /* Sync: laptop and phone with two arrows */
+      function(x){x.lineWidth=10;rrx(x,76,66,200,126,10);x.stroke();x.beginPath();x.moveTo(52,208);x.lineTo(300,208);x.stroke();rrx(x,350,98,66,112,12);x.stroke();
+        x.lineWidth=8;x.beginPath();x.arc(313,150,16,3.7,6.1);x.stroke();x.beginPath();x.arc(313,150,16,.55,2.95);x.stroke()}
+    ],
+    ed:[
+      /* A browser window holding preview and timeline */
+      function(x){x.lineWidth=7;rrx(x,50,28,380,244,14);x.stroke();x.lineWidth=5;x.beginPath();x.moveTo(50,62);x.lineTo(430,62);x.stroke();
+        [74,94,114].forEach(function(cx){x.beginPath();x.arc(cx,45,5,0,7);x.fill()});
+        x.lineWidth=6;rrx(x,84,80,200,104,8);x.stroke();x.beginPath();x.moveTo(166,108);x.lineTo(166,156);x.lineTo(206,132);x.closePath();x.fill();
+        x.fillRect(84,200,130,14);x.fillRect(150,222,180,14);x.fillRect(84,244,92,14);x.fillRect(250,196,6,70)},
+      /* Tracks, ruler, playhead and keyframes */
+      function(x){x.lineWidth=5;x.beginPath();x.moveTo(50,48);x.lineTo(430,48);for(var i=0;i<=19;i++){x.moveTo(50+i*20,48);x.lineTo(50+i*20,i%5?56:66)}x.stroke();
+        x.fillRect(50,86,150,34);x.fillRect(220,86,120,34);x.fillRect(80,136,220,34);x.fillRect(330,136,100,34);x.fillRect(50,186,100,34);x.fillRect(170,186,180,34);x.fillRect(110,236,150,26);
+        x.fillRect(284,30,7,250);x.beginPath();x.moveTo(272,30);x.lineTo(303,30);x.lineTo(288,50);x.closePath();x.fill();
+        [[130,103],[390,153],[245,203]].forEach(function(k){x.save();x.translate(k[0],k[1]);x.rotate(.785);x.clearRect(-8,-8,16,16);x.restore()})},
+      /* A curve, and a colour wheel */
+      function(x){x.lineWidth=7;x.strokeRect(58,52,196,196);x.lineWidth=9;x.beginPath();x.moveTo(58,248);x.bezierCurveTo(130,262,190,40,254,52);x.stroke();
+        x.lineWidth=8;x.beginPath();x.arc(366,150,80,0,7);x.stroke();x.lineWidth=6;x.beginPath();x.arc(366,150,38,0,7);x.stroke();x.beginPath();x.arc(398,118,12,0,7);x.fill()},
+      /* A cloud and an upward arrow */
+      function(x){x.beginPath();x.arc(180,126,48,0,7);x.arc(246,100,62,0,7);x.arc(312,130,46,0,7);x.fill();x.fillRect(150,126,200,48);
+        x.lineWidth=12;x.beginPath();x.moveTo(240,278);x.lineTo(240,206);x.stroke();x.beginPath();x.moveTo(214,228);x.lineTo(240,200);x.lineTo(266,228);x.stroke()},
+      /* A film strip of frames */
+      function(x){x.lineWidth=7;for(var k=0;k<4;k++){rrx(x,40+k*108,96,92,108,8);x.stroke()}
+        for(var i=0;i<15;i++){x.fillRect(40+i*28,64,14,14);x.fillRect(40+i*28,222,14,14)}
+        x.beginPath();x.moveTo(374,122);x.lineTo(374,178);x.lineTo(418,150);x.closePath();x.fill();x.fillRect(66,128,40,44);x.fillRect(176,116,40,60);x.fillRect(284,138,40,36)}
+    ],
+    sr:[
+      /* Two tall rounded eyes */
+      function(x){rrx(x,148,60,66,178,33);x.fill();rrx(x,266,60,66,178,33);x.fill()},
+      /* A tablet, a cursor and a tap */
+      function(x){x.lineWidth=8;rrx(x,86,38,308,224,20);x.stroke();x.beginPath();x.moveTo(236,112);x.lineTo(236,196);x.lineTo(258,176);x.lineTo(278,220);x.lineTo(296,212);x.lineTo(276,170);x.lineTo(304,166);x.closePath();x.fill();
+        x.lineWidth=6;x.beginPath();x.arc(236,112,26,0,7);x.stroke();x.beginPath();x.arc(236,112,48,0,7);x.stroke()},
+      /* Ratings rising, with a smile */
+      function(x){x.fillRect(110,196,64,56);x.fillRect(208,146,64,106);x.fillRect(306,86,64,166);x.lineWidth=9;x.beginPath();x.arc(338,44,24,.2*Math.PI,.8*Math.PI);x.stroke()},
+      /* Two minds with a wall between */
+      function(x){x.lineWidth=9;x.beginPath();x.arc(148,150,72,0,7);x.stroke();x.beginPath();x.arc(332,150,72,0,7);x.stroke();x.fillRect(236,44,8,212)},
+      /* A small chip: the model that stays on the tablet */
+      function(x){x.lineWidth=9;rrx(x,170,88,140,124,12);x.stroke();rrx(x,204,120,72,60,6);x.fill();
+        for(var i=0;i<4;i++){x.fillRect(186+i*32,62,10,26);x.fillRect(186+i*32,212,10,26);x.fillRect(144,104+i*28,26,10);x.fillRect(310,104+i*28,26,10)}}
+    ]
+  };
+  var CNAMES={sp:['Plan','Seraphim','Calendar','Mail','Sync'],ed:['Browser','Timeline','Colour','Colab','Export'],sr:['Home','Hands','Growth','Mind','Offline']};
+  function chap(page,P,color,pulse,blink){
+    var cv=page.querySelector('#'+P+'c'),stage=page.querySelector('.'+P+'-stage'),ctx=cv.getContext('2d');
+    var chs=[].slice.call(page.querySelectorAll('.ss-ch')),mark=page.querySelector('#'+P+'Mark'),num=page.querySelector('#'+P+'Num'),nm=page.querySelector('#'+P+'Name');
+    var NAMES=CNAMES[P];
+    var N=innerWidth<820?1800:3200,DW=480,DH=300,W=1,H=1,dpr=1;
     var jit=new Float32Array(N);for(var i=0;i<N;i++)jit[i]=Math.random();
     function sample(draw){
       var oc=document.createElement('canvas');oc.width=DW;oc.height=DH;var x=oc.getContext('2d');x.fillStyle='#fff';x.strokeStyle='#fff';x.lineCap='round';x.lineJoin='round';draw(x);
@@ -1809,36 +2143,21 @@ html.pp-on,html.pp-on body{overflow:hidden}
       for(var k=0;k<N;k++){var j=(Math.random()*n|0)*2;o[k*2]=pts[j]+(Math.random()-.5)*2;o[k*2+1]=pts[j+1]+(Math.random()-.5)*2}
       return{p:o};
     }
-    function rr(x,X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()}
-    function star(x,cx,cy,r){x.beginPath();x.moveTo(cx,cy-r);x.quadraticCurveTo(cx,cy,cx+r,cy);x.quadraticCurveTo(cx,cy,cx,cy+r);x.quadraticCurveTo(cx,cy,cx-r,cy);x.quadraticCurveTo(cx,cy,cx,cy-r);x.closePath();x.fill()}
-    var S=[];
-    /* Plan: a week timetable of blocks */
-    S.push(sample(function(x){var cols=[[[40,46],[110,60],[190,40]],[[50,70],[140,44],[200,50]],[[40,40],[100,54],[176,74]],[[56,60],[132,50],[204,42]],[[40,54],[112,40],[170,64]]];
-      cols.forEach(function(c,k){c.forEach(function(b){rr(x,64+k*70,b[0]+14,58,b[1],6);x.fill()})})}));
-    /* Seraphim: a four-pointed star with two small ones */
-    S.push(sample(function(x){star(x,240,150,128);star(x,100,70,28);star(x,396,224,34)}));
-    /* Calendar: a week grid, events and a "now" line */
-    S.push(sample(function(x){x.lineWidth=7;x.strokeRect(70,46,340,214);x.lineWidth=4;x.beginPath();x.moveTo(70,88);x.lineTo(410,88);for(var c=1;c<7;c++){x.moveTo(70+c*340/7,46);x.lineTo(70+c*340/7,260)}x.stroke();
-      x.fillRect(122,112,38,52);x.fillRect(220,128,38,72);x.fillRect(318,106,38,44);x.fillRect(172,196,38,44);x.lineWidth=7;x.beginPath();x.moveTo(70,178);x.lineTo(410,178);x.stroke();x.beginPath();x.arc(70,178,12,0,7);x.fill()}));
-    /* Mail: an envelope with a badge */
-    S.push(sample(function(x){x.lineWidth=11;x.strokeRect(105,76,270,170);x.beginPath();x.moveTo(105,76);x.lineTo(240,172);x.lineTo(375,76);x.stroke();x.beginPath();x.arc(375,76,28,0,7);x.fill()}));
-    /* Sync: laptop and phone with two arrows */
-    S.push(sample(function(x){x.lineWidth=10;rr(x,76,66,200,126,10);x.stroke();x.beginPath();x.moveTo(52,208);x.lineTo(300,208);x.stroke();rr(x,350,98,66,112,12);x.stroke();
-      x.lineWidth=8;x.beginPath();x.arc(313,150,16,3.7,6.1);x.stroke();x.beginPath();x.arc(313,150,16,.55,2.95);x.stroke()}));
-    var K=S.length;
+    var S=SHAPES[P].map(sample),K=S.length;
     function size(){var b=cv.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);W=Math.max(1,b.width);H=Math.max(1,b.height);cv.width=W*dpr;cv.height=H*dpr}
     var lastCh=-1;
     function frame(t){
       var p=stageP(page,stage),c=p*(K-1),i=Math.min(K-2,Math.floor(c)),f=c-i,m=reduce?(f>.5?1:0):clamp((f-.45)/.55),ch=Math.round(c);
       var A=S[i],B=S[i+1],narrow=W<820,sc=narrow?Math.min(W/DW*.92,H/DH*.5):Math.min(W/DW*.62,H/DH*.95),ox=narrow?(W-DW*sc)/2:W*.36,oy=narrow?H*.42:(H-DH*sc)/2+H*.04;
-      ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);ctx.fillStyle=PINK;
-      var pulse=ch===1&&!reduce?1+.05*Math.sin(t*2):1;
+      ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);ctx.fillStyle=color;
+      var pl=ch===pulse&&!reduce?1+.05*Math.sin(t*2):1,bl=(ch===blink&&!reduce&&(t%4)<.16)?.12:1;
       for(var k=0;k<N;k++){
         var mm=reduce?m:ease(clamp(m*1.35-jit[k]*.35)),ax=A.p[k*2],ay=A.p[k*2+1],bx=B.p[k*2],by=B.p[k*2+1];
         var x=ax+(bx-ax)*mm,y=ay+(by-ay)*mm;
         if(mm>0&&mm<1&&!reduce){var sw=Math.sin(mm*Math.PI);x+=Math.sin(jit[k]*20+t)*18*sw;y+=Math.cos(jit[k]*17+t)*14*sw}
-        if(pulse!==1){x=240+(x-240)*pulse;y=150+(y-150)*pulse}
-        var alpha=.55+.4*jit[k];if(ch===1&&!reduce)alpha*=.75+.25*Math.sin(t*3+jit[k]*30);
+        if(pl!==1){x=240+(x-240)*pl;y=150+(y-150)*pl}
+        if(bl!==1&&mm===0){y=150+(y-150)*bl}
+        var alpha=.55+.4*jit[k];if(ch===pulse&&!reduce)alpha*=.75+.25*Math.sin(t*3+jit[k]*30);
         ctx.globalAlpha=alpha;ctx.fillRect(ox+x*sc,oy+y*sc,1.6,1.6);
       }
       ctx.globalAlpha=1;
@@ -1847,8 +2166,64 @@ html.pp-on,html.pp-on body{overflow:hidden}
     }
     return{size:size,frame:frame};
   }
+  function space(page){return chap(page,'sp','#FF8FC7',1,-1)}
+  function studio(page){return chap(page,'ed','#22d3ee',-1,-1)}
+  function sera(page){return chap(page,'sr','#C4B5FD',-1,0)}
 
-  var MAKERS={'mirin':mirin,'sea-scroll':sea,'btb':btb,'syncparty':sync,'micro-works-flows':flows,'padlink':pad,'my-space':space},inst={},openSlug=null,raf=0,clock0=performance.now();
+  /* ---------------- Texterbox: the device sees words, the server sees noise ---------------- */
+  function term(page){
+    var cv=page.querySelector('#txc'),stage=page.querySelector('.tx-stage'),ctx=cv.getContext('2d'),st=page.querySelector('#txState'),ct=page.querySelector('#txCount');
+    var W=1,H=1,dpr=1,ink='#fff',dim='#888',acc='#7CFC8A';
+    var L=['alex: are you free tonight?','you: yes. send the invite link','alex: sending it now'],G='#$%&@*+=?/<>01';
+    function size(){var b=cv.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);W=Math.max(1,b.width);H=Math.max(1,b.height);cv.width=W*dpr;cv.height=H*dpr;var cs=getComputedStyle(page);ink=cs.color;dim=cs.getPropertyValue('--dim')||'#888';acc=(cs.getPropertyValue('--acc')||'#7CFC8A').trim()}
+    function rr(X,Y,w,h,r){ctx.beginPath();if(ctx.roundRect)ctx.roundRect(X,Y,w,h,r);else ctx.rect(X,Y,w,h)}
+    function scr(s,n,seed,tt){var o='';for(var i=0;i<n;i++){o+=s[i]===' '?' ':G[((i*7+seed*13+Math.floor(tt*9)*(i%3+1))%G.length+G.length)%G.length]}return o}
+    function frame(t){
+      var p=stageP(page,stage),e=ease(clamp(p/.8)),tt=reduce?0:t,narrow=W<820;
+      ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+      var fs=narrow?11:15,lh=fs*1.9,pw=narrow?W-32:Math.min(500,W*.36),ph=lh*(L.length+1)+46;
+      var X1=narrow?16:W*.08,Y1=H*(narrow?.4:.5),X2=narrow?16:X1+pw+28,Y2=narrow?Y1+ph+14:Y1;
+      ctx.font='500 '+fs+'px "IBM Plex Mono",monospace';ctx.textAlign='left';ctx.textBaseline='middle';
+      var gone=clamp((p-.82)/.1),typed=0;
+      [[X1,Y1,'YOUR DEVICE',0],[X2,Y2,'WHAT THE SERVER SEES',1]].forEach(function(P){
+        var X=P[0],Y=P[1],right=P[3]===1;
+        ctx.globalAlpha=right?1-gone*.9:1;ctx.strokeStyle=right?dim:acc;ctx.lineWidth=1.6;rr(X,Y,pw,ph,10);ctx.stroke();
+        ctx.fillStyle=dim;ctx.font='500 '+(narrow?9:11)+'px "IBM Plex Mono",monospace';ctx.fillText(P[2],X+16,Y+18);ctx.font='500 '+fs+'px "IBM Plex Mono",monospace';
+        for(var i=0;i<L.length;i++){var n=Math.floor(L[i].length*clamp(e*3.2-i*.85));if(!right&&n>0)typed=Math.max(typed,i+1);
+          var s=right?scr(L[i],n,i,tt):L[i].slice(0,n);ctx.fillStyle=right?dim:acc;ctx.fillText(s+(!right&&n<L[i].length&&n>0&&Math.floor(tt*2)%2?'_':''),X+16,Y+40+i*lh)}
+        ctx.globalAlpha=1;
+      });
+      st.textContent=p<.04?'Waiting':(e<.97?'Encrypting on your device':(gone<.5?'Delivered':'Deleted from the server'));ct.textContent=typed+' / 3';
+    }
+    return{size:size,frame:frame};
+  }
+
+  /* ---------------- Tapstorm: a wave of notes, rings closing, a combo that builds ---------------- */
+  function storm(page){
+    var cv=page.querySelector('#tsc'),stage=page.querySelector('.ts-stage'),ctx=cv.getContext('2d'),st=page.querySelector('#tsState'),ct=page.querySelector('#tsCount');
+    var W=1,H=1,dpr=1,ink='#fff',dim='#888',acc='#ff3d8b',K=14;
+    function size(){var b=cv.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);W=Math.max(1,b.width);H=Math.max(1,b.height);cv.width=W*dpr;cv.height=H*dpr;var cs=getComputedStyle(page);ink=cs.color;dim=cs.getPropertyValue('--dim')||'#888';acc=(cs.getPropertyValue('--acc')||'#ff3d8b').trim()}
+    function frame(t){
+      var p=stageP(page,stage),tt=reduce?0:t,narrow=W<820;
+      ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+      var y0=H*.68,amp=H*(narrow?.06:.09)*(.4+.6*clamp(p*1.4)),x0=W*.06,x1=W*.94;
+      function wy(x,o){var u=(x-x0)/(x1-x0);return y0+o+amp*(Math.sin(u*9+tt*1.6)*.6+Math.sin(u*23-tt*2.4)*.4*Math.sin(u*3))}
+      for(var l=0;l<3;l++){ctx.globalAlpha=l===0?.95:.25;ctx.strokeStyle=acc;ctx.lineWidth=l===0?2.4:1.2;ctx.beginPath();var o=l===0?0:(l===1?-8:8);for(var x=x0;x<=x1;x+=6){var y=wy(x,o);x===x0?ctx.moveTo(x,y):ctx.lineTo(x,y)}ctx.stroke()}
+      ctx.globalAlpha=1;var hit=0;
+      for(var i=0;i<K;i++){
+        var u=(i+1)/(K+1),tN=.04+u*.88,nx=x0+(x1-x0)*u,ny=wy(nx,0),R=narrow?9:12;
+        if(p>=tN){hit++;var a=clamp((p-tN)/.06);ctx.fillStyle=acc;ctx.beginPath();ctx.arc(nx,ny,R*.6,0,7);ctx.fill();
+          if(a<1){ctx.globalAlpha=1-a;ctx.strokeStyle=acc;ctx.lineWidth=2;ctx.beginPath();ctx.arc(nx,ny,R+a*30,0,7);ctx.stroke();ctx.globalAlpha=1}}
+        else if(p>tN-.14){var k=(tN-p)/.14;ctx.strokeStyle=ink;ctx.lineWidth=2;ctx.beginPath();ctx.arc(nx,ny,R,0,7);ctx.stroke();
+          ctx.globalAlpha=.85-k*.4;ctx.strokeStyle=acc;ctx.lineWidth=2.4;ctx.beginPath();ctx.arc(nx,ny,R+k*(narrow?30:46),0,7);ctx.stroke();ctx.globalAlpha=1}
+        else{ctx.globalAlpha=.4;ctx.fillStyle=dim;ctx.beginPath();ctx.arc(nx,ny,3.5,0,7);ctx.fill();ctx.globalAlpha=1}
+      }
+      st.textContent=hit<1?'Get ready':(hit<K?'Combo · Perfect':'Full combo');ct.textContent=hit+'x';
+    }
+    return{size:size,frame:frame};
+  }
+
+  var MAKERS={'mirin':mirin,'sea-scroll':sea,'btb':btb,'syncparty':sync,'micro-works-flows':flows,'padlink':pad,'my-space':space,'studio-editor':studio,'texterbox':term,'seraphim':sera,'tapstorm':storm},inst={},openSlug=null,raf=0,clock0=performance.now();
   function loop(){if(!openSlug)return;var x=inst[openSlug];if(x)x.frame((performance.now()-clock0)/1000);raf=requestAnimationFrame(loop)}
   function pageEl(slug){return document.getElementById('pp-'+slug)}
   function open(slug,push){
