@@ -1578,8 +1578,11 @@ html.pp-on,html.pp-on body{overflow:hidden}
   var col=new THREE.Group();scene.add(col);          /* particle spine + base */
 
   /* ---------------- particle spine ---------------- */
-  var BASE=-6.9,TOP=9,GAP=.46,VN=Math.floor((TOP-BASE-.6)/GAP);
-  var CP=small?13000:24000,BP=small?5000:9000,TOT=CP+BP;
+  var NC=document.querySelectorAll('#work .xproj').length||4,BASE=-1.8-(NC-1)*1.7,TOP=9,GAP=.46,VN=Math.floor((TOP-BASE-.6)/GAP);
+  var LS=Math.min(1.6,(TOP-BASE)/15.9),CP=Math.round((small?13000:24000)*LS),BP=small?5000:9000,TOT=CP+BP;
+  /* the column sways and twists like a slow helix: HA is the sway radius, HK the turns per unit height */
+  var HA=.62,HK=.5;
+  function hx(y){var ph=(y-BASE)*HK;return[HA*Math.sin(ph),HA*(Math.cos(ph)-1),ph]}
   var pos=new Float32Array(TOT*3),rnd=new Float32Array(TOT*3),siz=new Float32Array(TOT),shd=new Float32Array(TOT),kind=new Float32Array(TOT);
   function R1(){return Math.random()}
   function gauss(){return (R1()+R1()+R1()-1.5)/1.5}
@@ -1599,6 +1602,7 @@ html.pp-on,html.pp-on body{overflow:hidden}
         var a3=R1()*6.283,r3=.55+Math.abs(gauss())*1.2;x=Math.cos(a3)*r3;z=Math.sin(a3)*r3;y=BASE+.4+R1()*(TOP-BASE);sh=.35+R1()*.45;s=.6+R1()*1.6;k=1;
       }
       var fade=Math.min(1,(TOP-y)/3);sh*=Math.max(.15,fade);
+      var H=hx(y),cs=Math.cos(H[2]*.5),sn=Math.sin(H[2]*.5),rx=x*cs-z*sn,rz=x*sn+z*cs;x=rx+H[0];z=rz+H[1];
     }else{                                            /* base: roots + pool */
       var j=i-CP,k2=R1();
       if(k2<.62){
@@ -1630,8 +1634,9 @@ html.pp-on,html.pp-on body{overflow:hidden}
   function glowTex(stops){var c=document.createElement('canvas');c.width=c.height=256;var x=c.getContext('2d'),g=x.createRadialGradient(128,128,0,128,128,128);stops.forEach(function(s){g.addColorStop(s[0],s[1])});x.fillStyle=g;x.fillRect(0,0,256,256);return new THREE.CanvasTexture(c)}
   var pool=new THREE.Mesh(new THREE.PlaneGeometry(10,10),new THREE.MeshBasicMaterial({map:glowTex([[0,'rgba(255,255,255,.55)'],[.25,'rgba(200,205,215,.18)'],[1,'rgba(0,0,0,0)']]),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));
   pool.rotation.x=-Math.PI/2;pool.position.y=BASE-.75;col.add(pool);
-  var core=new THREE.Mesh(new THREE.CylinderGeometry(.16,.16,TOP-BASE,12,1,true),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.07,depthWrite:false,blending:THREE.AdditiveBlending}));
-  core.position.y=(TOP+BASE)/2;col.add(core);
+  var cpts=[];for(var yy=BASE;yy<=TOP+.01;yy+=.3){var hh=hx(yy);cpts.push(new THREE.Vector3(hh[0],yy,hh[1]))}
+  var core=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(cpts),Math.min(700,cpts.length*3),.15,8,false),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.07,depthWrite:false,blending:THREE.AdditiveBlending}));
+  col.add(core);
   /* light flare at the top, like the video */
   var flare=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex([[0,'rgba(255,255,255,1)'],[.12,'rgba(255,255,255,.6)'],[.4,'rgba(220,225,235,.12)'],[1,'rgba(0,0,0,0)']]),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));
   flare.scale.set(3.2,3.2,1);scene.add(flare);
