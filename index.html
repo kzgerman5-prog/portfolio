@@ -1174,7 +1174,7 @@ html.pp-on,html.pp-on body{overflow:hidden}
         <span class="bt-status mono"><i></i>In progress · paid membership coming</span>
         <h1>Becoming<br>the <em>Best</em></h1>
         <p class="bt-quote">"Nothing about you is fixed."</p>
-        <p class="pp-lead">A self-improvement site on willful self-reconstruction, made for South Asians first and open to everyone. Scroll to climb it.</p>
+        <p class="pp-lead">A self-improvement site on willful self-reconstruction, made for South Asians first and open to everyone. Watch it climb.</p>
       </div>
       <div class="bt-cap"><span class="mono"></span><h2></h2><p></p></div>
       <div class="bt-cnt mono"><span>Mind · section</span><b>1 / 26</b></div>
@@ -2642,21 +2642,24 @@ html.pp-on,html.pp-on body{overflow:hidden}
   }
 
   var MAKERS={'mirin':mirin,'sea-scroll':sea,'btb':btb,'syncparty':sync,'micro-works-flows':flows,'padlink':pad,'my-space':space,'studio-editor':studio,'texterbox':term,'seraphim':sera,'tapstorm':storm},inst={},openSlug=null,raf=0,clock0=performance.now();
-  function loop(){if(!openSlug)return;var x=inst[openSlug];if(x)x.frame((performance.now()-clock0)/1000);raf=requestAnimationFrame(loop)}
+  var auto=null;
+  function startAuto(el){var st=el.querySelector('.pp-stage');if(!st||reduce){auto=null;return}el.style.scrollBehavior='auto';auto={el:el,st:st,t0:performance.now()+900,last:0,D:Math.max(6,(st.offsetHeight/el.clientHeight-1)*5.5)*1000}}
+  function stepAuto(){if(!auto)return;var el=auto.el,now=performance.now();if(now<auto.t0)return;if(Math.abs(el.scrollTop-auto.last)>3){auto=null;return}var span=auto.st.offsetHeight-el.clientHeight,a=Math.min(1,(now-auto.t0)/auto.D);el.scrollTop=auto.last=Math.round(auto.st.offsetTop+span*a);if(a>=1)auto=null}
+  function loop(){if(!openSlug)return;stepAuto();var x=inst[openSlug];if(x)x.frame((performance.now()-clock0)/1000);raf=requestAnimationFrame(loop)}
   function pageEl(slug){return document.getElementById('pp-'+slug)}
   function open(slug,push){
     var el=pageEl(slug);if(!el)return;
     if(openSlug&&openSlug!==slug)close(true);
     openSlug=slug;el.hidden=false;el.scrollTop=0;
     if(!inst[slug]&&MAKERS[slug])inst[slug]=MAKERS[slug](el);
-    var x=inst[slug];if(x){x.size();x.frame(0)}
+    var x=inst[slug];if(x){x.size();x.frame(0)}startAuto(el);
     void el.offsetWidth;el.classList.add('on');root.classList.add('pp-on');
     if(push)try{history.pushState({pp:slug},'','#'+slug)}catch(e){}
     cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
     setTimeout(function(){var b=el.querySelector('.pp-back');if(b)b.focus({preventScroll:true})},reduce?0:500);
   }
   function close(quick){
-    if(!openSlug)return;var el=pageEl(openSlug),slug=openSlug;openSlug=null;
+    if(!openSlug)return;var el=pageEl(openSlug),slug=openSlug;openSlug=null;auto=null;
     el.classList.remove('on');root.classList.remove('pp-on');
     setTimeout(function(){if(openSlug!==slug)el.hidden=true},quick||reduce?0:950);
     if(location.hash==='#'+slug)try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
