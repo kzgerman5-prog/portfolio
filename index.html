@@ -2091,7 +2091,7 @@ html.pp-on,html.pp-on body{overflow:hidden}
   function clamp(v){return v<0?0:v>1?1:v}
   function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
   function lerp(a,b,t){return a+(b-a)*t}
-  function stageP(page,stage){var r=stage.getBoundingClientRect();var span=stage.offsetHeight-page.clientHeight;return span>0?clamp(-r.top/span):0}
+  function stageP(page,stage){if(auto&&auto.el===page)return clamp((performance.now()-auto.t0)/auto.D);var r=stage.getBoundingClientRect();var span=stage.offsetHeight-page.clientHeight;return span>0?clamp(-r.top/span):0}
 
   /* ---------------- Mirin: dust ring — a ball of gold dust paves the logo ring ---------------- */
   function mirin(page){
@@ -2643,8 +2643,8 @@ html.pp-on,html.pp-on body{overflow:hidden}
 
   var MAKERS={'mirin':mirin,'sea-scroll':sea,'btb':btb,'syncparty':sync,'micro-works-flows':flows,'padlink':pad,'my-space':space,'studio-editor':studio,'texterbox':term,'seraphim':sera,'tapstorm':storm},inst={},openSlug=null,raf=0,clock0=performance.now();
   var auto=null;
-  function startAuto(el){var st=el.querySelector('.pp-stage');if(!st||reduce){auto=null;return}el.style.scrollBehavior='auto';auto={el:el,st:st,t0:performance.now()+900,last:0,D:Math.max(6,(st.offsetHeight/el.clientHeight-1)*5.5)*1000}}
-  function stepAuto(){if(!auto)return;var el=auto.el,now=performance.now();if(now<auto.t0)return;if(Math.abs(el.scrollTop-auto.last)>3){auto=null;return}var span=auto.st.offsetHeight-el.clientHeight,a=Math.min(1,(now-auto.t0)/auto.D);el.scrollTop=auto.last=Math.round(auto.st.offsetTop+span*a);if(a>=1)auto=null}
+  function startAuto(el){var st=el.querySelector('.pp-stage');if(!st||reduce){auto=null;return}auto={el:el,st:st,t0:performance.now()+900,D:Math.max(6,(st.offsetHeight/el.clientHeight-1)*5.5)*1000}}
+  function stepAuto(){}
   function loop(){if(!openSlug)return;stepAuto();var x=inst[openSlug];if(x)x.frame((performance.now()-clock0)/1000);raf=requestAnimationFrame(loop)}
   function pageEl(slug){return document.getElementById('pp-'+slug)}
   function open(slug,push){
