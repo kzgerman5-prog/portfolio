@@ -698,6 +698,7 @@ html.pp-on,html.pp-on body{overflow:hidden}
 .pd-ph{bottom:76px;left:16px;right:auto;width:min(calc(100% - 32px),340px)}
 .pd-pk{bottom:16px}
 }
+.pp-stage{height:100vh!important;height:100svh!important}
 @media (prefers-reduced-motion:reduce){#site,.pp{transition:none}}
 
 /* cursor ring */
@@ -2659,7 +2660,7 @@ html.pp-on,html.pp-on body{overflow:hidden}
 
   var MAKERS={'mirin':mirin,'sea-scroll':sea,'btb':btb,'syncparty':sync,'micro-works-flows':flows,'padlink':pad,'my-space':space,'studio-editor':studio,'texterbox':term,'seraphim':sera,'tapstorm':storm},inst={},openSlug=null,raf=0,clock0=performance.now();
   var auto=null;
-  function startAuto(el){var st=el.querySelector('.pp-stage');if(!st||reduce){auto=null;return}auto={el:el,st:st,t0:performance.now()+900,D:Math.max(6,(st.offsetHeight/el.clientHeight-1)*5.5)*1000}}
+  function startAuto(el){var st=el.querySelector('.pp-stage');if(!st||reduce){auto=null;return}auto={el:el,st:st,t0:performance.now()+500,D:Math.max(5,(parseFloat(st.style.height)/100-1)*2.6)*1000}}
   function stepAuto(){}
   function loop(){if(!openSlug)return;stepAuto();var x=inst[openSlug];if(x)x.frame((performance.now()-clock0)/1000);raf=requestAnimationFrame(loop)}
   function pageEl(slug){return document.getElementById('pp-'+slug)}
